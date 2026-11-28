@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbinden met ESP-Link",
+        "description": "Vul het IP-adres of de hostnaam en de poort van de seriële TCP-brug in.",
+        "data": {
+          "host": "ESP-Link-host",
+          "port": "TCP-poort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Geen geldig antwoord van de Calenta. Controleer de brug, baudrate en netwerktoegang.",
+      "invalid_host": "Vul een IP-adres of hostnaam zonder URL-schema in."
+    },
+    "abort": {
+      "already_configured": "Deze ESP-Link-verbinding is al geconfigureerd."
+    }
+  }
+}
