@@ -140,7 +140,7 @@ class BoilerParameterReading(BoilerParameter, SensorEntity):
 class BoilerParameterLevel(BoilerEntity, SensorEntity):
     """Expose the selected level to dashboard conditions."""
 
-    _attr_entity_category = EntityCategory.CONFIG
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     @property
     def native_value(self):
