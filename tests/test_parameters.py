@@ -104,6 +104,20 @@ class ParameterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(catalog.parameter_level({}), catalog.USER)
         self.assertEqual(catalog.parameter_level({"parameter_level": "Fabriek"}), catalog.SPECIALIST)
 
+    def test_additional_operating_parameters_enforce_bounds_and_level(self):
+        for key, level, page, low, high in (
+            ("P32", catalog.INSTALLER, 0, 0, 20),
+            ("P33", catalog.INSTALLER, 0, 2, 15),
+            ("P73", catalog.SPECIALIST, 1, 1, 10),
+            ("P94", catalog.SPECIALIST, 1, 1, 99),
+        ):
+            with self.subTest(key=key):
+                self.assertEqual(parameters.validate_changes({key: low}, level), page)
+                self.assertEqual(parameters.validate_changes({key: high}, level), page)
+                for value, invalid_level in ((low - 1, level), (high + 1, level), (low, level - 1)):
+                    with self.assertRaises(ValueError):
+                        parameters.validate_changes({key: value}, invalid_level)
+
     async def test_specialist_write_and_recovery_target_only_the_second_page(self):
         boiler = SimulatedBoiler()
         with self.assertRaises(ValueError):

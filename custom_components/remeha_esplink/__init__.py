@@ -135,8 +135,11 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 and entity.entity_category == EntityCategory.DIAGNOSTIC
             ):
                 registry.async_update_entity(entity.entity_id, entity_category=None)
-    if entry.minor_version < 3:
-        retired_keys = {"P40", "P74", "P75", "P76"} | {f"P{n}" for n in range(108, 127)}
+    if entry.minor_version < 4:
+        retired_keys = {"P32", "P33", "P73", "P94"}
+        if entry.minor_version < 3:
+            retired_keys.update({"P40", "P74", "P75", "P76"})
+            retired_keys.update(f"P{n}" for n in range(108, 127))
         retired_ids = {f"{entry.entry_id}_{key}" for key in retired_keys}
         registry = er.async_get(hass)
         for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
@@ -147,7 +150,7 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         options = dict(entry.options)
         if options.get(PARAMETER_LEVEL) == "Fabriek":
             options[PARAMETER_LEVEL] = LEVELS[SPECIALIST - 1]
-        hass.config_entries.async_update_entry(entry, minor_version=3, options=options)
+        hass.config_entries.async_update_entry(entry, minor_version=4, options=options)
     return True
 
 

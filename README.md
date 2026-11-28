@@ -20,8 +20,8 @@ Kies onder **Instellingen → Apparaten & diensten → Remeha ESP-Link → Confi
 | Niveau | Wijzigbaar in Home Assistant |
 | --- | --- |
 | Gebruiker | P1–P8. P2 accepteert 60–65 °C. Een bestaande lagere waarde is zichtbaar. |
-| Installateur | P23, P25–P29 en P40. De minimale cv-pompsnelheid kan hoogstens gelijk zijn aan de maximale. |
-| Specialist | P74–P76, na validatie van de tweede parameterpagina. De minimale wachttijd kan hoogstens gelijk zijn aan de maximale. |
+| Installateur | P23, P25–P29, P32–P33 en P40. De minimale cv-pompsnelheid kan hoogstens gelijk zijn aan de maximale. |
+| Specialist | P73–P76 en P94, na validatie van de tweede parameterpagina. De minimale wachttijd kan hoogstens gelijk zijn aan de maximale. |
 
 Beveiligingen, verbrandingsinstellingen en revisiespecifieke parameters hebben geen schrijfbediening. De niveaus regelen de toegang van deze integratie en gelden ook voor HA-serviceaanroepen. De benamingen en gebruikersbereiken volgen de [installatie- en servicehandleiding van de Calenta 40L](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf).
 
