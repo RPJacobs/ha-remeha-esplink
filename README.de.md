@@ -6,7 +6,9 @@ Diese Integration liest einen Remeha Calenta 40L über die serielle TCP-Brücke 
 
 ## Installation
 
-1. Füge dieses Repository in HACS als **Integration** hinzu, installiere **Remeha ESP-Link** und starte Home Assistant neu.
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg?owner=RPJacobs&repository=ha-remeha-esplink&category=integration)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RPJacobs&repository=ha-remeha-esplink&category=integration)
+
+1. Öffne **Remeha ESP-Link** über die Schaltfläche oder füge dieses Repository manuell in HACS als **Integration** hinzu. Installiere die Integration und starte Home Assistant neu.
 2. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen → Remeha ESP-Link**. Gib Host und Port von ESP-Link ein. Der Standardport ist **23**, die getestete Baudrate beträgt **9600 Baud**.
 3. Öffne ab Home Assistant 2026.5 **Einstellungen → Dashboards → Dashboard hinzufügen** und wähle unter den Community-Dashboards **Heizkessel · Remeha ESP-Link**. Lade den Browser neu, falls der Eintrag noch fehlt.
 
