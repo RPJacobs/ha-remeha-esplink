@@ -1,54 +1,43 @@
-"""Optional boiler setpoint controls for a dedicated ESP-Link connection."""
+"""Numeric settings on the Calenta 40L."""
 
 from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
-from homeassistant.const import UnitOfTemperature
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity import EntityCategory
 
-from . import POLL_ERRORS
-from .entity import BoilerEntity
-from .parameters import WRITABLE
+from .entity import BoilerParameter
+from .parameter_catalog import PARAMETERS
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    async_add_entities([
-        BoilerSetpoint(entry, "P1", "Maximale CV-aanvoertemperatuur"),
-        BoilerSetpoint(entry, "P2", "Tapwatertemperatuur"),
-    ])
+    async_add_entities(
+        BoilerNumber(entry, key)
+        for key, parameter in PARAMETERS.items()
+        if parameter.write and parameter.limits and parameter.level <= entry.runtime_data.parameter_level
+    )
 
 
-class BoilerSetpoint(BoilerEntity, NumberEntity):
-    """A boiler user parameter after the installer enables exclusive writes."""
+class BoilerNumber(BoilerParameter, NumberEntity):
+    """A setting with numeric limits and a defined hardware step."""
 
-    _attr_device_class = NumberDeviceClass.TEMPERATURE
-    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_mode = NumberMode.BOX
-    _attr_native_step = 1
     _attr_entity_category = EntityCategory.CONFIG
 
-    def __init__(self, entry, key, name):
-        super().__init__(entry, key, name)
-        self.offset, self._attr_native_min_value, self._attr_native_max_value = WRITABLE[key]
+    def __init__(self, entry, key):
+        super().__init__(entry, key)
+        self._attr_native_unit_of_measurement = self.parameter.unit
+        if self.parameter.unit == "°C":
+            self._attr_device_class = NumberDeviceClass.TEMPERATURE
+        low, high = self.parameter.limits
+        self._attr_native_min_value = self.parameter.display(low)
+        self._attr_native_max_value = self.parameter.display(high)
+        self._attr_native_step = self.parameter.scale
 
     @property
     def native_value(self):
-        page = self.coordinator.parameter_page
-        return None if page is None else page[self.offset]
-
-    @property
-    def available(self):
-        return (
-            super().available and self.coordinator.control_enabled and self.native_value is not None
-        )
+        return self.parameter.display(self.raw_parameter)
 
     async def async_set_native_value(self, value):
-        if not self.available or not float(value).is_integer():
-            raise HomeAssistantError("Parameter control is unavailable or the value is not a whole number")
-        try:
-            await self.coordinator.write_user_parameters(
-                {self._key: int(value)}, {self._key: self.native_value}
-            )
-        except POLL_ERRORS + (ValueError,) as error:
-            raise HomeAssistantError(str(error)) from error
-        finally:
-            self.async_write_ha_state()
+        raw = value / self.parameter.scale
+        if not raw.is_integer():
+            raise HomeAssistantError("Gebruik de stapgrootte van deze ketelparameter")
+        await self.async_set_parameter(int(raw))

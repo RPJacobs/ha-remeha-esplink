@@ -5,7 +5,8 @@ from homeassistant.const import PERCENTAGE, UnitOfPressure, UnitOfTemperature
 from homeassistant.helpers.entity import EntityCategory
 
 from .diagnostics import describe_diagnostic
-from .entity import BoilerEntity
+from .entity import BoilerEntity, BoilerParameter
+from .parameter_catalog import LEVELS, PARAMETERS
 
 TEMPERATURES = {
     "flow_temperature": "Aanvoertemperatuur",
@@ -62,6 +63,12 @@ async def async_setup_entry(hass, entry, async_add_entities):
         BoilerDiagnostic(entry, key, name, icon=icon)
         for key, (_, name, icon) in DIAGNOSTICS.items()
     )
+    entities.append(BoilerParameterLevel(entry, "parameter_level", "Parameterniveau"))
+    entities.extend(
+        BoilerParameterReading(entry, key)
+        for key, parameter in PARAMETERS.items()
+        if not parameter.write and parameter.level <= entry.runtime_data.parameter_level
+    )
     async_add_entities(entities)
 
 
@@ -114,3 +121,31 @@ class BoilerDiagnostic(BoilerEntity, SensorEntity):
         if self._show_description:
             return {"code": self._code}
         return {"omschrijving": self._description}
+
+
+class BoilerParameterReading(BoilerParameter, SensorEntity):
+    """A read-only configuration value."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, entry, key):
+        super().__init__(entry, key)
+        self._attr_native_unit_of_measurement = self.parameter.unit
+
+    @property
+    def native_value(self):
+        return self.parameter.display(self.raw_parameter)
+
+
+class BoilerParameterLevel(BoilerEntity, SensorEntity):
+    """Expose the selected level to dashboard conditions."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+
+    @property
+    def native_value(self):
+        return self.coordinator.parameter_level
+
+    @property
+    def extra_state_attributes(self):
+        return {"niveau": LEVELS[self.native_value - 1]}

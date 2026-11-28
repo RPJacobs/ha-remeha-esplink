@@ -13,12 +13,18 @@ De integratie verzamelt onder meer aanvoer, retour, druk, pomp, ventilator, bran
 
 De ESP-Link-brug kan verkeer van verschillende clients mengen. Gebruik tijdens normaal bedrijf bij voorkeur één toepassing die de ketel actief peilt. Laat TCP-poort 23 uitsluitend bereikbaar op het lokale netwerk voor vertrouwde clients.
 
-## P1 en P2 wijzigen
+## Parameterniveau
 
-Schrijven staat standaard uit. Stop alle andere software die rechtstreeks met de ESP-Link praat voordat je bij de integratie-opties **P1 en P2 wijzigen** inschakelt. Een gesloten browsertab is onvoldoende wanneer een server of automatisering op de achtergrond blijft peilen.
+Kies onder **Instellingen → Apparaten & diensten → Remeha ESP-Link → Configureer** het hoogste parameterniveau. De lagere niveaus zijn dan ook zichtbaar. Een bestaande installatie begint op **Gebruiker**. Schakel **Wijzigingen toestaan** in wanneer Home Assistant als enige toepassing met de ESP-Link communiceert.
 
-- **P1** is de maximale CV-aanvoertemperatuur (20–90 °C).
-- **P2** is het tapwater-setpoint. Via deze integratie kun je alleen 60–65 °C instellen. Een bestaande lagere waarde kan wel worden uitgelezen.
+| Niveau | Wijzigbaar in Home Assistant |
+| --- | --- |
+| Gebruiker | P1–P8. P2 accepteert 60–65 °C. Een bestaande lagere waarde is zichtbaar. |
+| Installateur | P23 en P25–P29. De minimale cv-pompsnelheid kan hoogstens gelijk zijn aan de maximale. |
+| Specialist | Gemeenschappelijke PCU-03-parameters uitlezen wanneer de tweede parameterpagina een geldige CRC heeft. |
+| Fabriek | Gemeenschappelijke PCU-03-fabrieksparameters uitlezen wanneer de tweede parameterpagina een geldige CRC heeft. |
+
+Beveiligingen, verbrandingsinstellingen en revisiespecifieke parameters hebben geen schrijfbediening. De niveaus regelen de toegang van deze integratie en gelden ook voor HA-serviceaanroepen. De benamingen en gebruikersbereiken volgen de [installatie- en servicehandleiding van de Calenta 40L](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf).
 
 Home Assistant zet de eigen statuspeilingen tijdelijk stil tijdens een schrijftransactie, controleert de volledige parameterpagina vóór en na de wijziging en probeert bij een fout de oorspronkelijke pagina te herstellen. Als herstel of het verlaten van servicemodus niet kan worden bevestigd, blokkeert de integratie verdere wijzigingen, ook na een herstart. Controleer dan de ketel ter plaatse voordat je schrijfacties weer vrijgeeft.
 

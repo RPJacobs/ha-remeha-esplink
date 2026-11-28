@@ -12,6 +12,7 @@ package.__path__ = [str(Path(__file__).resolve().parents[1] / "custom_components
 sys.modules[package.__name__] = package
 parameters = import_module(f"{package.__name__}.parameters")
 protocol = import_module(f"{package.__name__}.protocol")
+catalog = import_module(f"{package.__name__}.parameter_catalog")
 
 
 class SimulatedBoiler(parameters.ParameterPort):
@@ -64,6 +65,37 @@ class ParameterTests(unittest.IsolatedAsyncioTestCase):
             await boiler.change({"P1": 60}, {"P1": 70})
         self.assertFalse(exc.exception.uncertain)
         self.assertEqual(boiler.page, boiler.original)
+
+    async def test_installation_level_and_signed_parameter(self):
+        boiler = SimulatedBoiler()
+        with self.assertRaises(ValueError):
+            await boiler.change({"P27": -10}, {"P27": 0})
+        updated = await boiler.change({"P27": -10}, {"P27": 0}, catalog.INSTALLER)
+        self.assertEqual(updated[26], 246)
+        self.assertEqual(catalog.PARAMETERS["P27"].raw(updated), -10)
+
+    async def test_user_choice_and_pump_order(self):
+        boiler = SimulatedBoiler()
+        await boiler.change({"P8": 1}, {"P8": 0})
+        self.assertEqual(boiler.page[7], 1)
+        boiler.history.clear()
+        with self.assertRaises(parameters.WriteError):
+            await boiler.change({"P28": 3, "P29": 2}, {"P28": 0, "P29": 0}, catalog.INSTALLER)
+        self.assertFalse(boiler.history)
+
+    async def test_protected_parameters_are_read_only_even_at_factory_level(self):
+        boiler = SimulatedBoiler()
+        for key in ("P17", "P36", "P65", "P108"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                await boiler.change({key: 1}, {key: 0}, catalog.FACTORY)
+        self.assertFalse(boiler.history)
+
+    def test_catalog_never_uses_crc_bytes_as_parameters(self):
+        for key, parameter in catalog.PARAMETERS.items():
+            self.assertLess(parameter.offset % catalog.PAGE_SIZE, catalog.PAGE_SIZE - 2, key)
+        second_page = bytes([42] * catalog.PAGE_SIZE)
+        self.assertEqual(catalog.PARAMETERS["P108"].raw(second_page), 42)
+        self.assertEqual(catalog.parameter_level({}), catalog.USER)
 
     async def test_service_exit_failure_is_uncertain(self):
         boiler = SimulatedBoiler()

@@ -8,6 +8,7 @@ from homeassistant.core import callback
 from homeassistant.helpers import config_validation as cv
 
 from . import CONTROL_ENABLED, DOMAIN, POLL_ERRORS
+from .parameter_catalog import LEVELS, PARAMETER_LEVEL, parameter_level
 from .protocol import read_status
 
 
@@ -52,12 +53,12 @@ class RemehaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
 
-class RemehaOptionsFlow(config_entries.OptionsFlow):
+class RemehaOptionsFlow(config_entries.OptionsFlowWithReload):
     """Enable writes only when Home Assistant has exclusive ESP-Link access."""
 
     async def async_step_init(self, user_input=None):
         if user_input is not None:
-            return self.async_create_entry(title="", data={CONTROL_ENABLED: user_input[CONTROL_ENABLED]})
+            return self.async_create_entry(title="", data=user_input)
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema({
@@ -65,5 +66,9 @@ class RemehaOptionsFlow(config_entries.OptionsFlow):
                     CONTROL_ENABLED,
                     default=self.config_entry.options.get(CONTROL_ENABLED, False),
                 ): bool,
+                vol.Required(
+                    PARAMETER_LEVEL,
+                    default=LEVELS[parameter_level(self.config_entry.options) - 1],
+                ): vol.In(LEVELS),
             }),
         )

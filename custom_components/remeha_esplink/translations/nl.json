@@ -22,9 +22,10 @@
     "step": {
       "init": {
         "title": "Ketelbediening",
-        "description": "Schakel schrijven pas in als alleen Home Assistant de ESP-Link gebruikt.",
+        "description": "Kies het hoogste niveau dat in Home Assistant zichtbaar is. Specialist- en fabrieksparameters en beveiligingsinstellingen zijn alleen uitleesbaar.",
         "data": {
-          "enable_parameter_writes": "P1 en P2 wijzigen (HA heeft exclusieve toegang tot de ESP-Link)"
+          "enable_parameter_writes": "Wijzigingen toestaan (alleen HA gebruikt ESP-Link)",
+          "parameter_level": "Hoogste parameterniveau"
         }
       }
     }

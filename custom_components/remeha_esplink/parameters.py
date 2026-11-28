@@ -2,10 +2,11 @@
 
 import asyncio
 
+from .parameter_catalog import PAGE_SIZE, PARAMETERS, USER
 from .protocol import ProtocolError, crc16
 
-WRITABLE = {"P1": (0, 20, 90), "P2": (1, 60, 65)}
 BLOCK_SIZE = 16
+BLOCKS_PER_PAGE = PAGE_SIZE // BLOCK_SIZE
 FIRST_BLOCK = 0x14
 
 
@@ -17,14 +18,15 @@ class WriteError(ProtocolError):
         self.uncertain = uncertain
 
 
-def validate_changes(changes):
-    """Restrict writes to the two supported user setpoints."""
+def validate_changes(changes, level=USER):
+    """Enforce the writable allowlist, selected level and raw bounds."""
     if not isinstance(changes, dict) or not changes:
         raise ValueError("Provide at least one parameter")
     for key, value in changes.items():
-        if key not in WRITABLE:
-            raise ValueError("Only P1 and P2 are writable")
-        _, minimum, maximum = WRITABLE[key]
+        parameter = PARAMETERS.get(key)
+        if parameter is None or not parameter.write or parameter.page or parameter.level > level:
+            raise ValueError(f"{key} is niet wijzigbaar op dit parameterniveau")
+        minimum, maximum = parameter.limits or (0, len(parameter.choices) - 1)
         if type(value) is not int or not minimum <= value <= maximum:
             raise ValueError(f"{key} requires a whole number from {minimum} to {maximum}")
 
@@ -61,7 +63,7 @@ class ParameterPort:
     async def read_page(self, base=FIRST_BLOCK):
         """Read and validate all four blocks of a parameter page."""
         page = bytearray()
-        for block in range(base, base + 4):
+        for block in range(base, base + BLOCKS_PER_PAGE):
             data = await self.command(0x10, block)
             if len(data) != BLOCK_SIZE:
                 raise ProtocolError("Unexpected parameter block size")
@@ -73,7 +75,7 @@ class ParameterPort:
 
     async def write_page(self, page):
         """Write exactly four blocks of the first parameter page."""
-        for index in range(4):
+        for index in range(BLOCKS_PER_PAGE):
             start = index * BLOCK_SIZE
             await self.command(0x11, FIRST_BLOCK + index, page[start : start + BLOCK_SIZE])
             await asyncio.sleep(0.12)
@@ -85,19 +87,24 @@ class ParameterPort:
             if await self.read_page() != expected:
                 raise ProtocolError("Parameter readback differs from expected page")
 
-    async def change(self, changes, expected):
+    async def change(self, changes, expected, level=USER):
         """Verify the baseline, apply the change and recover on failure."""
-        validate_changes(changes)
+        validate_changes(changes, level)
         original = await self.read_page()
         await self.verify(original, 1)
         if not (20 <= original[0] <= 90 and 40 <= original[1] <= 65):
             raise WriteError("The current page does not match the supported Calenta profile")
         target = bytearray(original)
         for key, value in changes.items():
-            offset, _, _ = WRITABLE[key]
-            if expected.get(key) != original[offset]:
+            parameter = PARAMETERS[key]
+            if expected.get(key) != parameter.raw(original):
                 raise WriteError(f"{key} changed since it was displayed; refresh first")
-            target[offset] = value
+            target[parameter.offset] = value & 0xFF
+        if changes.keys() & {"P28", "P29"}:
+            minimum = PARAMETERS["P28"].raw(target)
+            maximum = PARAMETERS["P29"].raw(target)
+            if not 2 <= minimum <= maximum <= 10:
+                raise WriteError("De minimale pompsnelheid moet lager dan of gelijk aan de maximale zijn")
         target[-2:] = crc16(target[:-2])
         if target == original:
             return original

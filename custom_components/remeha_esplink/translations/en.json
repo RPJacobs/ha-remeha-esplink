@@ -22,9 +22,10 @@
     "step": {
       "init": {
         "title": "Boiler control",
-        "description": "Enable writing only when Home Assistant alone uses ESP-Link.",
+        "description": "Select the highest level visible in Home Assistant. Specialist, factory and safety settings are read-only.",
         "data": {
-          "enable_parameter_writes": "Allow changes to P1 and P2 (HA has exclusive ESP-Link access)"
+          "enable_parameter_writes": "Allow changes (Home Assistant alone uses ESP-Link)",
+          "parameter_level": "Highest parameter level"
         }
       }
     }
