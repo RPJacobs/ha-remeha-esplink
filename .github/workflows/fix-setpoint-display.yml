@@ -1,0 +1,28 @@
+name: Fix Remeha setpoint display
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+      - name: Rename the shared sensor accessor without shadowing NumberEntity.value
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=custom_components/remeha_esplink
+          grep -q 'def value(self):' "$dir/entity.py"
+          sed -i 's/def value(self):/def reading(self):/' "$dir/entity.py"
+          sed -i 's/return self.value$/return self.reading/' "$dir/sensor.py" "$dir/binary_sensor.py"
+          sed -i 's/"version": "0.2.0"/"version": "0.2.1"/' "$dir/manifest.json"
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+          python3 -m compileall -q "$dir"
+          git add -- "$dir/entity.py" "$dir/sensor.py" "$dir/binary_sensor.py" "$dir/manifest.json"
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Fix HA number state for Remeha setpoints'
+          git push origin HEAD:main
