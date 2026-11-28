@@ -14,6 +14,33 @@ spec = spec_from_file_location(
 protocol = module_from_spec(spec)
 spec.loader.exec_module(protocol)
 
+diagnostics_spec = spec_from_file_location(
+    "diagnostics", Path(spec.origin).with_name("diagnostics.py")
+)
+diagnostics = module_from_spec(diagnostics_spec)
+diagnostics_spec.loader.exec_module(diagnostics)
+
+
+class DiagnosticTests(unittest.TestCase):
+    def test_active_heating_with_temperature_limit(self):
+        self.assertEqual(diagnostics.describe_diagnostic("status_code", 3, 3),
+                         "Brander verwarmt de cv")
+        phase = diagnostics.describe_diagnostic("substatus_code", 31, 3)
+        self.assertIn("temperatuurverschil tussen aanvoer en retour", phase)
+
+    def test_blocking_substatus_uses_blocking_table(self):
+        self.assertEqual(diagnostics.describe_diagnostic("substatus_code", 14, 9),
+                         "Cv-waterdruk is te laag")
+        self.assertNotEqual(diagnostics.describe_diagnostic("substatus_code", 14, 2),
+                            "Cv-waterdruk is te laag")
+
+    def test_unknown_unavailable_and_no_fault_are_distinct(self):
+        self.assertEqual(diagnostics.describe_diagnostic("blocking_code", 255, 0),
+                         "Geen actieve blokkering")
+        self.assertEqual(diagnostics.describe_diagnostic("lockout_code", 99, 0),
+                         "Onbekende storingscode E:99")
+        self.assertIsNone(diagnostics.describe_diagnostic("lockout_code", None, 0))
+
 def synthetic_frame():
     frame = bytearray(protocol.FRAME_SIZE)
     frame[:7] = protocol.HEADER

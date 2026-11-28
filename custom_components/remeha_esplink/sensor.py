@@ -4,6 +4,7 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, Sen
 from homeassistant.const import PERCENTAGE, UnitOfPressure, UnitOfTemperature
 from homeassistant.helpers.entity import EntityCategory
 
+from .diagnostics import describe_diagnostic
 from .entity import BoilerEntity
 
 TEMPERATURES = {
@@ -35,11 +36,11 @@ NUMERIC = {
 }
 
 DIAGNOSTICS = {
-    "status_code": "Statuscode",
-    "substatus_code": "Substatuscode",
-    "blocking_code": "Blokkeringscode",
-    "lockout_code": "Vergrendelingscode",
-    "three_way_valve": "Driewegklep",
+    "status_code": ("Statuscode", "Ketelbedrijf", "mdi:fire"),
+    "substatus_code": ("Substatuscode", "Bedrijfsfase", "mdi:list-status"),
+    "blocking_code": ("Blokkeringscode", "Tijdelijke blokkering", "mdi:alert-outline"),
+    "lockout_code": ("Vergrendelingscode", "Vergrendeling", "mdi:lock-alert-outline"),
+    "three_way_valve": ("Driewegklep", "Stand driewegklep", "mdi:valve"),
 }
 
 
@@ -54,25 +55,61 @@ async def async_setup_entry(hass, entry, async_add_entities):
         for key, (name, unit, device_class) in NUMERIC.items()
     )
     entities.extend(
-        BoilerSensor(entry, key, name, diagnostic=True)
-        for key, name in DIAGNOSTICS.items()
+        BoilerDiagnostic(entry, key, name)
+        for key, (name, _, _) in DIAGNOSTICS.items()
+    )
+    entities.extend(
+        BoilerDiagnostic(entry, key, name, icon=icon)
+        for key, (_, name, icon) in DIAGNOSTICS.items()
     )
     async_add_entities(entities)
 
 
 class BoilerSensor(BoilerEntity, SensorEntity):
-    """One measurement or diagnostic code."""
+    """One measurement."""
 
-    def __init__(self, entry, key, name, unit=None, device_class=None, *, diagnostic=False):
+    def __init__(self, entry, key, name, unit, device_class):
         super().__init__(entry, key, name)
         self._attr_native_unit_of_measurement = unit
         self._attr_device_class = device_class
         if unit:
             self._attr_state_class = SensorStateClass.MEASUREMENT
-        if diagnostic:
-            self._attr_entity_category = EntityCategory.DIAGNOSTIC
 
     @property
     def native_value(self):
         """Return the reading with its native unit."""
         return self.reading
+
+
+class BoilerDiagnostic(BoilerEntity, SensorEntity):
+    """Expose a raw code or its Dutch explanation on the boiler device."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, entry, key, name, *, icon=None):
+        self._show_description = icon is not None
+        unique_key = f"{key}_description" if self._show_description else key
+        super().__init__(entry, unique_key, name)
+        self._diagnostic_key = key
+        self._attr_icon = icon
+        self._attr_entity_registry_visible_default = self._show_description
+
+    @property
+    def _code(self):
+        return self.coordinator.data.get(self._diagnostic_key)
+
+    @property
+    def _description(self):
+        return describe_diagnostic(
+            self._diagnostic_key, self._code, self.coordinator.data.get("status_code")
+        )
+
+    @property
+    def native_value(self):
+        return self._description if self._show_description else self._code
+
+    @property
+    def extra_state_attributes(self):
+        if self._show_description:
+            return {"code": self._code}
+        return {"omschrijving": self._description}
