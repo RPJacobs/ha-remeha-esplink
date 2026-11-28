@@ -6,7 +6,9 @@ Een lokale HACS-integratie voor de Remeha Calenta 40L. Home Assistant leest de k
 
 ## Installeren
 
-1. Voeg dit GitHub-project als **aangepaste repository** toe aan HACS met categorie **Integratie**.
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg?owner=RPJacobs&repository=ha-remeha-esplink&category=integration)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RPJacobs&repository=ha-remeha-esplink&category=integration)
+
+1. Open **Remeha ESP-Link** via de knop. Je kunt dit project ook handmatig als **aangepaste repository** aan HACS toevoegen met categorie **Integratie**.
 2. Download **Remeha ESP-Link** en herstart Home Assistant.
 3. Kies **Instellingen → Apparaten & diensten → Integratie toevoegen → Remeha ESP-Link**.
 4. Vul het IP-adres of de hostnaam in van je ESP-Link-module. De standaardpoort is **23**. De geteste seriële instelling is **9600 baud**.
