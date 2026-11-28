@@ -1,0 +1,780 @@
+{
+  "title": "Ketel",
+  "views": [
+    {
+      "title": "Ketel",
+      "path": "home",
+      "icon": "mdi:radiator",
+      "type": "sections",
+      "max_columns": 3,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 3,
+          "cards": [
+            {
+              "type": "picture-elements",
+              "image": "/remeha_esplink/dashboard/kijkglas-1.svg",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              },
+              "elements": [
+                {
+                  "type": "image",
+                  "entity": "@flame_detected",
+                  "image": "/remeha_esplink/dashboard/kijkglas-2.svg",
+                  "state_image": {
+                    "on": "/remeha_esplink/dashboard/kijkglas-3.svg",
+                    "off": "/remeha_esplink/dashboard/kijkglas-4.svg"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "top": "55.5%",
+                    "width": "30%"
+                  },
+                  "tap_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "image",
+                  "image": "/remeha_esplink/dashboard/kijkglas-5.svg",
+                  "style": {
+                    "left": "20%",
+                    "top": "14%",
+                    "width": "37%",
+                    "pointer-events": "none"
+                  }
+                },
+                {
+                  "type": "image",
+                  "image": "/remeha_esplink/dashboard/kijkglas-6.svg",
+                  "style": {
+                    "left": "16%",
+                    "top": "40%",
+                    "width": "37%",
+                    "pointer-events": "none"
+                  }
+                },
+                {
+                  "type": "image",
+                  "image": "/remeha_esplink/dashboard/kijkglas-7.svg",
+                  "style": {
+                    "left": "16%",
+                    "top": "62%",
+                    "width": "37%",
+                    "pointer-events": "none"
+                  }
+                },
+                {
+                  "type": "image",
+                  "image": "/remeha_esplink/dashboard/kijkglas-8.svg",
+                  "style": {
+                    "left": "84%",
+                    "top": "40%",
+                    "width": "37%",
+                    "pointer-events": "none"
+                  }
+                },
+                {
+                  "type": "state-label",
+                  "entity": "@flow_temperature",
+                  "style": {
+                    "left": "16%",
+                    "top": "52%",
+                    "color": "#f7f3ee",
+                    "font-size": "clamp(13px, 2.5vw, 28px)",
+                    "font-weight": 700,
+                    "white-space": "nowrap"
+                  },
+                  "tap_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "state-label",
+                  "entity": "@return_temperature",
+                  "style": {
+                    "left": "16%",
+                    "top": "72%",
+                    "color": "#cbc5be",
+                    "font-size": "clamp(11px, 1.7vw, 19px)",
+                    "font-weight": 700,
+                    "white-space": "nowrap"
+                  },
+                  "tap_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "image",
+                  "entity": "@burner",
+                  "image": "/remeha_esplink/dashboard/kijkglas-9.svg",
+                  "state_image": {
+                    "on": "/remeha_esplink/dashboard/kijkglas-10.svg",
+                    "off": "/remeha_esplink/dashboard/kijkglas-11.svg"
+                  },
+                  "style": {
+                    "left": "84%",
+                    "top": "54%",
+                    "width": "20%"
+                  },
+                  "tap_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "state-label",
+                  "entity": "@burner_power",
+                  "style": {
+                    "left": "84%",
+                    "top": "69%",
+                    "color": "#dfb78d",
+                    "font-size": "clamp(10px, 1.65vw, 17px)",
+                    "font-weight": 700,
+                    "white-space": "nowrap"
+                  },
+                  "tap_action": {
+                    "action": "more-info"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Ketelstatus",
+              "icon": "mdi:gauge"
+            },
+            {
+              "type": "tile",
+              "entity": "@pressure",
+              "name": "Waterdruk",
+              "icon": "mdi:gauge",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@temperature_difference",
+              "name": "Aanvoer / retour Δ",
+              "icon": "mdi:swap-vertical",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@pump_speed",
+              "name": "Pomp",
+              "icon": "mdi:pump",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@fan_speed",
+              "name": "Ventilator",
+              "icon": "mdi:fan",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@ch_demand",
+              "name": "CV-vraag",
+              "icon": "mdi:radiator",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@dhw_demand",
+              "name": "Warmwatervraag",
+              "icon": "mdi:water-boiler",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Temperaturen",
+              "icon": "mdi:thermometer"
+            },
+            {
+              "type": "tile",
+              "entity": "@boiler_temperature",
+              "name": "Ketel",
+              "icon": "mdi:thermometer",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@cylinder_temperature",
+              "name": "Boilervat",
+              "icon": "mdi:water-boiler",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@ch_setpoint",
+              "name": "CV-setpoint",
+              "icon": "mdi:radiator",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@dhw_setpoint",
+              "name": "Tapwater-setpoint",
+              "icon": "mdi:water-thermometer",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@dhw_flow_rate",
+              "name": "Tapwaterdebiet",
+              "icon": "mdi:water-pump",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "@ionisation_current",
+              "name": "Ionisatiestroom",
+              "icon": "mdi:flash",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Instellingen",
+              "icon": "mdi:tune-variant"
+            },
+            {
+              "type": "entities",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "type": "simple-entity",
+                  "entity": "@P1",
+                  "name": "P1 · Max. CV-aanvoer"
+                },
+                {
+                  "type": "simple-entity",
+                  "entity": "@P2",
+                  "name": "P2 · Tapwatertemperatuur"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "Diagnose",
+              "icon": "mdi:information-outline"
+            },
+            {
+              "type": "markdown",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              },
+              "content": "**Ketelbedrijf**  \n{{ states('@status_code_description') if has_value('@status_code_description') else 'Geen actuele meting' }}\n\n**Bedrijfsfase**  \n{{ states('@substatus_code_description') if has_value('@substatus_code_description') else 'Geen actuele meting' }}\n\n**Driewegklep**  \n{{ states('@three_way_valve_description') if has_value('@three_way_valve_description') else 'Geen actuele meting' }}\n\n**Tijdelijke blokkering**  \n{{ states('@blocking_code_description') if has_value('@blocking_code_description') else 'Geen actuele meting' }}\n\n**Vergrendeling**  \n{{ states('@lockout_code_description') if has_value('@lockout_code_description') else 'Geen actuele meting' }}"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "column_span": 3,
+          "cards": [
+            {
+              "type": "history-graph",
+              "title": "Aanvoer en retour · laatste 6 uur",
+              "hours_to_show": 6,
+              "grid_options": {
+                "columns": "full"
+              },
+              "entities": [
+                {
+                  "entity": "@flow_temperature",
+                  "name": "Aanvoer"
+                },
+                {
+                  "entity": "@return_temperature",
+                  "name": "Retour"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Parameters",
+      "path": "parameters",
+      "icon": "mdi:tune-variant",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 2,
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Ketelinstellingen",
+              "icon": "mdi:tune-variant"
+            },
+            {
+              "type": "markdown",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              },
+              "content": "Hoogste niveau **{{ state_attr('@parameter_level', 'niveau') or 'wordt geladen' }}**.\n\n[Wijzig het niveau bij Remeha ESP-Link](/config/integrations/integration/remeha_esplink)."
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Gebruiker",
+              "icon": "mdi:account"
+            },
+            {
+              "type": "entities",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "entity": "@P1",
+                  "name": "P1 · Maximale cv-aanvoer"
+                },
+                {
+                  "entity": "@P2",
+                  "name": "P2 · Tapwatertemperatuur"
+                },
+                {
+                  "entity": "@P3",
+                  "name": "P3 · Cv en tapwater"
+                },
+                {
+                  "entity": "@P4",
+                  "name": "P4 · Tapwatercomfort"
+                },
+                {
+                  "entity": "@P5",
+                  "name": "P5 · Anticipatie aan-uitthermostaat"
+                },
+                {
+                  "entity": "@P6",
+                  "name": "P6 · Schermweergave ketel"
+                },
+                {
+                  "entity": "@P7",
+                  "name": "P7 · Pompnadraaitijd cv"
+                },
+                {
+                  "entity": "@P8",
+                  "name": "P8 · Schermhelderheid ketel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "visibility": [
+            {
+              "condition": "numeric_state",
+              "entity": "@parameter_level",
+              "above": 1
+            }
+          ],
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Installateur",
+              "icon": "mdi:wrench"
+            },
+            {
+              "type": "entities",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "entity": "@P23",
+                  "name": "P23 · Maximale systeemaanvoer"
+                },
+                {
+                  "entity": "@P25",
+                  "name": "P25 · Buitentemperatuur bij voetpunt stooklijn"
+                },
+                {
+                  "entity": "@P26",
+                  "name": "P26 · Aanvoertemperatuur bij voetpunt stooklijn"
+                },
+                {
+                  "entity": "@P27",
+                  "name": "P27 · Minimum buitentemperatuur stooklijn"
+                },
+                {
+                  "entity": "@P28",
+                  "name": "P28 · Minimale pompsnelheid cv"
+                },
+                {
+                  "entity": "@P29",
+                  "name": "P29 · Maximale pompsnelheid cv"
+                },
+                {
+                  "entity": "@P40",
+                  "name": "P40 · Functie meldrelais"
+                },
+                {
+                  "entity": "@P32",
+                  "name": "P32 · Verhoging setpunt voorraadvat"
+                },
+                {
+                  "entity": "@P33",
+                  "name": "P33 · Inschakelverschil voorraadvat"
+                }
+              ]
+            },
+            {
+              "type": "entities",
+              "title": "Alleen uitlezen",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "entity": "@P17",
+                  "name": "P17 · Maximaal ventilatortoerental cv"
+                },
+                {
+                  "entity": "@P18",
+                  "name": "P18 · Maximaal ventilatortoerental tapwater"
+                },
+                {
+                  "entity": "@P19",
+                  "name": "P19 · Minimaal ventilatortoerental"
+                },
+                {
+                  "entity": "@P20",
+                  "name": "P20 · Correctiewaarde minimumtoerental"
+                },
+                {
+                  "entity": "@P21",
+                  "name": "P21 · Ventilatortoerental bij start"
+                },
+                {
+                  "entity": "@P22",
+                  "name": "P22 · Minimumwaterdruk"
+                },
+                {
+                  "entity": "@P30",
+                  "name": "P30 · Temperatuur vorstbeveiliging"
+                },
+                {
+                  "entity": "@P31",
+                  "name": "P31 · Legionellabeveiliging"
+                },
+                {
+                  "entity": "@P34",
+                  "name": "P34 · Stand driewegklep in rust"
+                },
+                {
+                  "entity": "@P35",
+                  "name": "P35 · Keteluitvoering"
+                },
+                {
+                  "entity": "@P36",
+                  "name": "P36 · Functie blokkerende ingang"
+                },
+                {
+                  "entity": "@P37",
+                  "name": "P37 · Functie vrijgave-ingang"
+                },
+                {
+                  "entity": "@P38",
+                  "name": "P38 · Wachttijd vrijgave"
+                },
+                {
+                  "entity": "@P39",
+                  "name": "P39 · Schakeltijd externe klep"
+                },
+                {
+                  "entity": "@P41",
+                  "name": "P41 · Gasdrukschakelaar aangesloten"
+                },
+                {
+                  "entity": "@P42",
+                  "name": "P42 · Warmteterugwinning aangesloten"
+                },
+                {
+                  "entity": "@P43",
+                  "name": "P43 · Fase- en nuldraadcontrole"
+                },
+                {
+                  "entity": "@P44",
+                  "name": "P44 · Type servicemelding"
+                },
+                {
+                  "entity": "@P45",
+                  "name": "P45 · Bedrijfsuren tot servicemelding"
+                },
+                {
+                  "entity": "@P46",
+                  "name": "P46 · Branderuren tot servicemelding"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "visibility": [
+            {
+              "condition": "numeric_state",
+              "entity": "@parameter_level",
+              "above": 2
+            }
+          ],
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Specialist",
+              "icon": "mdi:cog"
+            },
+            {
+              "type": "entities",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "entity": "@P74",
+                  "name": "P74 · Stabilisatietijd cv"
+                },
+                {
+                  "entity": "@P75",
+                  "name": "P75 · Minimale wachttijd voor herstart"
+                },
+                {
+                  "entity": "@P76",
+                  "name": "P76 · Maximale wachttijd voor herstart"
+                },
+                {
+                  "entity": "@P73",
+                  "name": "P73 · Schakelverschil cv"
+                },
+                {
+                  "entity": "@P94",
+                  "name": "P94 · Nadraaitijd tapwaterpomp"
+                }
+              ]
+            },
+            {
+              "type": "entities",
+              "title": "Alleen uitlezen",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "entity": "@P62",
+                  "name": "P62 · Tapwaterdebiet bij minimumtoerental"
+                },
+                {
+                  "entity": "@P65",
+                  "name": "P65 · Aantal ontluchtingscycli"
+                },
+                {
+                  "entity": "@P66",
+                  "name": "P66 · Grens 1 voor temperatuurstijging"
+                },
+                {
+                  "entity": "@P67",
+                  "name": "P67 · Grens 2 voor temperatuurstijging"
+                },
+                {
+                  "entity": "@P68",
+                  "name": "P68 · Grens 3 voor temperatuurstijging"
+                },
+                {
+                  "entity": "@P69",
+                  "name": "P69 · Grensverschil tussen aanvoer en retour"
+                },
+                {
+                  "entity": "@P70",
+                  "name": "P70 · Temperatuurgrens voor moduleren"
+                },
+                {
+                  "entity": "@P71",
+                  "name": "P71 · Doelverschil cv-pomp"
+                },
+                {
+                  "entity": "@P72",
+                  "name": "P72 · Startstand cv-pomp"
+                },
+                {
+                  "entity": "@P77",
+                  "name": "P77 · Absolute toerentalgrens cv"
+                },
+                {
+                  "entity": "@P78",
+                  "name": "P78 · Absolute toerentalgrens tapwater"
+                },
+                {
+                  "entity": "@P79",
+                  "name": "P79 · Doelverschil tapwaterpomp"
+                },
+                {
+                  "entity": "@P80",
+                  "name": "P80 · Minimale snelheid tapwaterpomp"
+                },
+                {
+                  "entity": "@P81",
+                  "name": "P81 · Maximale snelheid tapwaterpomp"
+                },
+                {
+                  "entity": "@P82",
+                  "name": "P82 · Startstand tapwaterpomp"
+                },
+                {
+                  "entity": "@P83",
+                  "name": "P83 · Opwarminterval cv"
+                },
+                {
+                  "entity": "@P84",
+                  "name": "P84 · Opwarminterval warmhouden"
+                },
+                {
+                  "entity": "@P85",
+                  "name": "P85 · Schakelverschil warmhouden"
+                },
+                {
+                  "entity": "@P86",
+                  "name": "P86 · Correctie warmhoudtemperatuur"
+                },
+                {
+                  "entity": "@P87",
+                  "name": "P87 · Verhoging inschakelpunt tapwater"
+                },
+                {
+                  "entity": "@P88",
+                  "name": "P88 · Schakelverschil tapwater"
+                },
+                {
+                  "entity": "@P89",
+                  "name": "P89 · Temperatuurcorrectie tapwater"
+                },
+                {
+                  "entity": "@P90",
+                  "name": "P90 · Correctie platenwisselaar"
+                },
+                {
+                  "entity": "@P91",
+                  "name": "P91 · Verhouding aanvoer-retour bij tapwaterpomp op 20%"
+                },
+                {
+                  "entity": "@P92",
+                  "name": "P92 · Verhouding aanvoer-retour bij tapwaterpomp op 100%"
+                },
+                {
+                  "entity": "@P93",
+                  "name": "P93 · Vertraging tapwaterpomp"
+                },
+                {
+                  "entity": "@P95",
+                  "name": "P95 · Regelfactor tapwater"
+                },
+                {
+                  "entity": "@P96",
+                  "name": "P96 · Minimumdebiet voor tapdetectie"
+                },
+                {
+                  "entity": "@P97",
+                  "name": "P97 · Type tapwatersensor"
+                },
+                {
+                  "entity": "@P98",
+                  "name": "P98 · Timing tapdetectie"
+                },
+                {
+                  "entity": "@P99",
+                  "name": "P99 · Stabilisatietijd tapwater"
+                },
+                {
+                  "entity": "@P100",
+                  "name": "P100 · Temperatuurstijging tapwater"
+                },
+                {
+                  "entity": "@P101",
+                  "name": "P101 · Uitschakelgrens tapwaterbooster"
+                },
+                {
+                  "entity": "@P102",
+                  "name": "P102 · Tapwaterregelaar bij start"
+                },
+                {
+                  "entity": "@P103",
+                  "name": "P103 · Voorsturing tapwater"
+                },
+                {
+                  "entity": "@P104",
+                  "name": "P104 · Tapwaterregeling bij debietverandering"
+                },
+                {
+                  "entity": "@P105",
+                  "name": "P105 · Temperatuurcorrectie voorraadvat"
+                },
+                {
+                  "entity": "@P106",
+                  "name": "P106 · Inschakeldrempel voorraadvatpomp"
+                },
+                {
+                  "entity": "@P107",
+                  "name": "P107 · Nadraaitijd voorraadvatpomp"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

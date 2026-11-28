@@ -13,6 +13,21 @@ De integratie verzamelt onder meer aanvoer, retour, druk, pomp, ventilator, bran
 
 De ESP-Link-brug kan verkeer van verschillende clients mengen. Gebruik tijdens normaal bedrijf bij voorkeur één toepassing die de ketel actief peilt. Laat TCP-poort 23 uitsluitend bereikbaar op het lokale netwerk voor vertrouwde clients.
 
+## Keteldashboard
+
+Het dashboard zit bij de integratie. Open in Home Assistant 2026.5 of nieuwer **Instellingen → Dashboards → Dashboard toevoegen** en kies onder **Communitydashboards** voor **Ketel · Remeha ESP-Link**. Herlaad de browser na installatie of een update om de nieuwe keuze te zien.
+
+Het kijkglas, de grafiek, de diagnose en het parametertabblad gebruiken de eigen Remeha-entiteiten van je installatie. De opties van Remeha ESP-Link bepalen welke parameterniveaus zichtbaar zijn en welke wijzigingen zijn toegestaan.
+
+Je kunt het dashboard ook vanuit een leeg dashboard via de ruwe configuratie-editor toevoegen. Plaats op Home Assistant vóór 2026.5 deze configuratie in de editor:
+
+```yaml
+strategy:
+  type: custom:remeha-esplink-ketel
+```
+
+Bij meerdere ketels gebruikt het dashboard standaard de eerste beschikbare Remeha ESP-Link-configuratie. Voeg onder `strategy` een `entry_id` toe om een specifieke ketel te kiezen. Je vindt die via **Instellingen → Apparaten & diensten → Remeha ESP-Link → ⋮ → Kopieer configuratie-ID** bij de betreffende configuratie.
+
 ## Parameterniveau
 
 Kies onder **Instellingen → Apparaten & diensten → Remeha ESP-Link → Configureer** het hoogste parameterniveau. De lagere niveaus zijn dan ook zichtbaar. Een bestaande installatie begint op **Gebruiker**. Schakel **Wijzigingen toestaan** in wanneer Home Assistant als enige toepassing met de ESP-Link communiceert.

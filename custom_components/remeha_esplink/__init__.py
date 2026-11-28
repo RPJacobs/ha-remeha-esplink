@@ -13,6 +13,7 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+from .dashboard import async_register_dashboard
 from .parameter_catalog import LEVELS, PARAMETERS, PARAMETER_LEVEL, SPECIALIST, parameter_level
 from .parameters import SECOND_BLOCK, ParameterPort, WriteError, validate_changes
 from .protocol import ProtocolError, read_status
@@ -22,6 +23,12 @@ PLATFORMS = (Platform.SENSOR, Platform.BINARY_SENSOR, Platform.NUMBER, Platform.
 CONTROL_ENABLED = "enable_parameter_writes"
 POLL_ERRORS = (OSError, TimeoutError, asyncio.IncompleteReadError, ProtocolError)
 LOGGER = logging.getLogger(__name__)
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Make the optional dashboard available in the dashboard picker."""
+    await async_register_dashboard(hass)
+    return True
 
 
 class BoilerCoordinator(DataUpdateCoordinator):
