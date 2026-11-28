@@ -17,5 +17,16 @@
     "abort": {
       "already_configured": "This ESP-Link connection is already configured."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Boiler control",
+        "description": "Enable writing only when Home Assistant alone uses ESP-Link.",
+        "data": {
+          "enable_parameter_writes": "Allow changes to P1 and P2 (HA has exclusive ESP-Link access)"
+        }
+      }
+    }
   }
 }

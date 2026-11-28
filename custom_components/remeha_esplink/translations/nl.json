@@ -17,5 +17,16 @@
     "abort": {
       "already_configured": "Deze ESP-Link-verbinding is al geconfigureerd."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ketelbediening",
+        "description": "Schakel schrijven pas in als alleen Home Assistant de ESP-Link gebruikt.",
+        "data": {
+          "enable_parameter_writes": "P1 en P2 wijzigen (HA heeft exclusieve toegang tot de ESP-Link)"
+        }
+      }
+    }
   }
 }

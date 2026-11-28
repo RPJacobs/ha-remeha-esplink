@@ -1,6 +1,6 @@
 # Remeha ESP-Link voor Home Assistant
 
-Een lokale, alleen-lezen HACS-integratie voor een Remeha Calenta 40L via de transparante TCP-brug van ESP-Link. Home Assistant leest rechtstreeks de ketel uit, zonder PHP, MQTT of een webdashboard.
+Een lokale HACS-integratie voor een Remeha Calenta 40L via de transparante TCP-brug van ESP-Link. Home Assistant leest rechtstreeks de ketel uit, zonder PHP, MQTT of een webdashboard.
 
 ## Installeren
 
@@ -13,4 +13,13 @@ De integratie verzamelt onder meer aanvoer, retour, druk, pomp, ventilator, bran
 
 De ESP-Link-brug kan verkeer van verschillende clients mengen. Gebruik tijdens normaal bedrijf bij voorkeur één toepassing die de ketel actief peilt. Laat TCP-poort 23 uitsluitend bereikbaar op het lokale netwerk voor vertrouwde clients.
 
-Deze versie ondersteunt het uitlezen van bedrijfsstatus. Ze wijzigt geen ketelparameters en migreert geen bestaande Home Assistant-entiteiten.
+## P1 en P2 wijzigen
+
+Schrijven staat standaard uit. Stop alle andere software die rechtstreeks met de ESP-Link praat voordat je bij de integratie-opties **P1 en P2 wijzigen** inschakelt. Een gesloten browsertab is onvoldoende wanneer een server of automatisering op de achtergrond blijft peilen.
+
+- **P1** is de maximale CV-aanvoertemperatuur (20–90 °C).
+- **P2** is het tapwater-setpoint. Via deze integratie kun je alleen 60–65 °C instellen. Een bestaande lagere waarde kan wel worden uitgelezen.
+
+Home Assistant zet de eigen statuspeilingen tijdelijk stil tijdens een schrijftransactie, controleert de volledige parameterpagina vóór en na de wijziging en probeert bij een fout de oorspronkelijke pagina te herstellen. Als herstel of het verlaten van servicemodus niet kan worden bevestigd, blokkeert de integratie verdere wijzigingen, ook na een herstart. Controleer dan de ketel ter plaatse voordat je schrijfacties weer vrijgeeft.
+
+De integratie migreert geen bestaande Home Assistant-entiteiten of dashboards.
