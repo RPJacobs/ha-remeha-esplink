@@ -1,0 +1,11 @@
+{
+  "domain": "remeha_esplink",
+  "name": "Remeha ESP-Link",
+  "codeowners": ["@RPJacobs"],
+  "config_flow": true,
+  "documentation": "https://github.com/RPJacobs/ha-remeha-esplink",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/RPJacobs/ha-remeha-esplink/issues",
+  "version": "0.1.0"
+}
