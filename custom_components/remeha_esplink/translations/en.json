@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to ESP-Link",
+        "description": "Enter the DNS name or IP address and the raw serial bridge port.",
+        "data": {
+          "host": "ESP-Link host",
+          "port": "TCP port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No valid Calenta response. Check the bridge, baud rate and network access.",
+      "invalid_host": "Enter an IP address or hostname without a URL scheme."
+    },
+    "abort": {
+      "already_configured": "This ESP-Link connection is already configured."
+    }
+  }
+}
