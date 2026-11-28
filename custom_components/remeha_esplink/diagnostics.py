@@ -113,12 +113,13 @@ DIAGNOSTIC_TEXT = {
 }
 
 
-def describe_diagnostic(key, code, status):
+def describe_diagnostic(key, code, status, blocking_code=None):
     """Return text for a raw diagnostic, using status where codes overlap."""
     if code is None:
         return None
     if key == "substatus_code":
-        if status == 9:
+        # The serial frame can report an operating phase alongside a blockage.
+        if status == 9 and code == blocking_code and code != 255:
             return BLOCKING.get(code, f"Onbekende blokkeringscode Su:{code}")
         if status == 8 and code == 0:
             return "Ketel wacht tot de brander weer mag starten"

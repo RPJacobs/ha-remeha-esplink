@@ -100,8 +100,9 @@ class BoilerDiagnostic(BoilerEntity, SensorEntity):
 
     @property
     def _description(self):
+        data = self.coordinator.data
         return describe_diagnostic(
-            self._diagnostic_key, self._code, self.coordinator.data.get("status_code")
+            self._diagnostic_key, self._code, data.get("status_code"), data.get("blocking_code")
         )
 
     @property

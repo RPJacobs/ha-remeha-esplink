@@ -29,10 +29,12 @@ class DiagnosticTests(unittest.TestCase):
         self.assertIn("temperatuurverschil tussen aanvoer en retour", phase)
 
     def test_blocking_substatus_uses_blocking_table(self):
-        self.assertEqual(diagnostics.describe_diagnostic("substatus_code", 14, 9),
+        self.assertEqual(diagnostics.describe_diagnostic("substatus_code", 14, 9, 14),
                          "Cv-waterdruk is te laag")
-        self.assertNotEqual(diagnostics.describe_diagnostic("substatus_code", 14, 2),
+        self.assertNotEqual(diagnostics.describe_diagnostic("substatus_code", 14, 2, 14),
                             "Cv-waterdruk is te laag")
+        self.assertEqual(diagnostics.describe_diagnostic("substatus_code", 60, 9, 2),
+                         "Circulatiepomp draait nog even door")
 
     def test_unknown_unavailable_and_no_fault_are_distinct(self):
         self.assertEqual(diagnostics.describe_diagnostic("blocking_code", 255, 0),
