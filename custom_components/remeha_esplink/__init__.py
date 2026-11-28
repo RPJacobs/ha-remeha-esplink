@@ -8,10 +8,12 @@ from time import monotonic
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .parameter_catalog import SPECIALIST, parameter_level
+from .parameter_catalog import PARAMETERS, SPECIALIST, parameter_level
 from .parameters import BLOCKS_PER_PAGE, FIRST_BLOCK, ParameterPort, WriteError, validate_changes
 from .protocol import ProtocolError, read_status
 
@@ -112,6 +114,24 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    return True
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Clear the old Diagnostic category even for inactive parameter sensors."""
+    if entry.version != 1:
+        return False
+    if entry.minor_version < 2:
+        parameter_ids = {f"{entry.entry_id}_{key}" for key in (*PARAMETERS, "parameter_level")}
+        registry = er.async_get(hass)
+        for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
+            if (
+                entity.domain == Platform.SENSOR
+                and entity.unique_id in parameter_ids
+                and entity.entity_category == EntityCategory.DIAGNOSTIC
+            ):
+                registry.async_update_entity(entity.entity_id, entity_category=None)
+        hass.config_entries.async_update_entry(entry, minor_version=2)
     return True
 
 

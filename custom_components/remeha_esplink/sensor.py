@@ -126,8 +126,6 @@ class BoilerDiagnostic(BoilerEntity, SensorEntity):
 class BoilerParameterReading(BoilerParameter, SensorEntity):
     """A read-only configuration value."""
 
-    _attr_entity_category = EntityCategory.DIAGNOSTIC
-
     def __init__(self, entry, key):
         super().__init__(entry, key)
         self._attr_native_unit_of_measurement = self.parameter.unit
@@ -139,8 +137,6 @@ class BoilerParameterReading(BoilerParameter, SensorEntity):
 
 class BoilerParameterLevel(BoilerEntity, SensorEntity):
     """Expose the selected level to dashboard conditions."""
-
-    _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     @property
     def native_value(self):

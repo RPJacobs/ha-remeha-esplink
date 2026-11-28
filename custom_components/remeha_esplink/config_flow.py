@@ -16,6 +16,7 @@ class RemehaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Configure by host and TCP port."""
 
     VERSION = 1
+    MINOR_VERSION = 2
 
     @staticmethod
     @callback
