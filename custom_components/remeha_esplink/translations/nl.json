@@ -22,7 +22,7 @@
     "step": {
       "init": {
         "title": "Ketelbediening",
-        "description": "Kies het hoogste niveau dat in Home Assistant zichtbaar is. Specialist- en fabrieksparameters en beveiligingsinstellingen zijn alleen uitleesbaar.",
+        "description": "Kies het hoogste parameterniveau. Ondersteunde instellingen zijn wijzigbaar. Verbrandings- en beveiligingsinstellingen zijn alleen uitleesbaar.",
         "data": {
           "enable_parameter_writes": "Wijzigingen toestaan (alleen HA gebruikt ESP-Link)",
           "parameter_level": "Hoogste parameterniveau"

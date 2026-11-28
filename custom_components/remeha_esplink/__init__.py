@@ -13,8 +13,8 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .parameter_catalog import PARAMETERS, SPECIALIST, parameter_level
-from .parameters import BLOCKS_PER_PAGE, FIRST_BLOCK, ParameterPort, WriteError, validate_changes
+from .parameter_catalog import LEVELS, PARAMETERS, PARAMETER_LEVEL, SPECIALIST, parameter_level
+from .parameters import SECOND_BLOCK, ParameterPort, WriteError, validate_changes
 from .protocol import ProtocolError, read_status
 
 DOMAIN = "remeha_esplink"
@@ -53,7 +53,7 @@ class BoilerCoordinator(DataUpdateCoordinator):
                     if self.parameter_level >= SPECIALIST and self.parameter_page is not None:
                         try:
                             self.extended_parameter_page = await self.parameter_port.read_page(
-                                FIRST_BLOCK + BLOCKS_PER_PAGE
+                                SECOND_BLOCK
                             )
                         except POLL_ERRORS:
                             self.extended_parameter_page = None
@@ -82,13 +82,13 @@ class BoilerCoordinator(DataUpdateCoordinator):
             raise ValueError("Provide the old value of each changed parameter")
         async with self.serial_lock:
             level = self.parameter_level
-            validate_changes(changes, level)
+            page = validate_changes(changes, level)
             if not self.control_enabled:
                 raise WriteError("Parameter writes are disabled")
             await self.journal.async_save({"in_progress": True})
             self.write_uncertain = True
             try:
-                self.parameter_page = await self.parameter_port.change(changes, expected, level)
+                updated_page = await self.parameter_port.change(changes, expected, level)
             except POLL_ERRORS as error:
                 if not isinstance(error, WriteError) or not error.uncertain:
                     await self.journal.async_remove()
@@ -97,8 +97,12 @@ class BoilerCoordinator(DataUpdateCoordinator):
             else:
                 await self.journal.async_remove()
                 self.write_uncertain = False
+                if page:
+                    self.extended_parameter_page = updated_page
+                else:
+                    self.parameter_page = updated_page
                 self.async_update_listeners()
-                return self.parameter_page
+                return updated_page
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -118,7 +122,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Clear the old Diagnostic category even for inactive parameter sensors."""
+    """Migrate parameter categories and retire the former factory level."""
     if entry.version != 1:
         return False
     if entry.minor_version < 2:
@@ -131,7 +135,19 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 and entity.entity_category == EntityCategory.DIAGNOSTIC
             ):
                 registry.async_update_entity(entity.entity_id, entity_category=None)
-        hass.config_entries.async_update_entry(entry, minor_version=2)
+    if entry.minor_version < 3:
+        retired_keys = {"P40", "P74", "P75", "P76"} | {f"P{n}" for n in range(108, 127)}
+        retired_ids = {f"{entry.entry_id}_{key}" for key in retired_keys}
+        registry = er.async_get(hass)
+        for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
+            if entity.domain == Platform.SENSOR and entity.unique_id in retired_ids:
+                registry.async_update_entity(
+                    entity.entity_id, device_id=None, disabled_by=er.RegistryEntryDisabler.INTEGRATION
+                )
+        options = dict(entry.options)
+        if options.get(PARAMETER_LEVEL) == "Fabriek":
+            options[PARAMETER_LEVEL] = LEVELS[SPECIALIST - 1]
+        hass.config_entries.async_update_entry(entry, minor_version=3, options=options)
     return True
 
 

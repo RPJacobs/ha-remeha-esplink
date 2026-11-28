@@ -21,20 +21,26 @@ class SimulatedBoiler(parameters.ParameterPort):
         self.page[:2] = bytes((70, 55))
         self.page[-2:] = protocol.crc16(self.page[:-2])
         self.original = bytes(self.page)
+        self.second_page = bytearray(64)
+        self.second_page[9:12] = bytes((60, 3, 10))
+        self.second_page[-2:] = protocol.crc16(self.second_page[:-2])
+        self.written_bases = []
         self.history = []
         self.fail_next_write = False
         self.fail_every_exit = False
 
     async def read_page(self, base=parameters.FIRST_BLOCK):
-        return bytes(self.page)
+        return bytes(self.second_page if base == parameters.SECOND_BLOCK else self.page)
 
     async def command(self, command, block, payload=b""):
         self.history.append((command, block))
         if command == 0x1F and self.fail_every_exit:
             raise protocol.ProtocolError("simulated service exit failure")
 
-    async def write_page(self, page):
-        self.page[:] = page
+    async def write_page(self, page, base=parameters.FIRST_BLOCK):
+        self.written_bases.append(base)
+        destination = self.second_page if base == parameters.SECOND_BLOCK else self.page
+        destination[:] = page
         if self.fail_next_write:
             self.fail_next_write = False
             raise protocol.ProtocolError("simulated dropped write acknowledgment")
@@ -83,19 +89,40 @@ class ParameterTests(unittest.IsolatedAsyncioTestCase):
             await boiler.change({"P28": 3, "P29": 2}, {"P28": 0, "P29": 0}, catalog.INSTALLER)
         self.assertFalse(boiler.history)
 
-    async def test_protected_parameters_are_read_only_even_at_factory_level(self):
+    async def test_protected_parameters_are_read_only_even_at_specialist_level(self):
         boiler = SimulatedBoiler()
         for key in ("P17", "P36", "P65", "P108"):
             with self.subTest(key=key), self.assertRaises(ValueError):
-                await boiler.change({key: 1}, {key: 0}, catalog.FACTORY)
+                await boiler.change({key: 1}, {key: 0}, catalog.SPECIALIST)
         self.assertFalse(boiler.history)
 
     def test_catalog_never_uses_crc_bytes_as_parameters(self):
         for key, parameter in catalog.PARAMETERS.items():
             self.assertLess(parameter.offset % catalog.PAGE_SIZE, catalog.PAGE_SIZE - 2, key)
         second_page = bytes([42] * catalog.PAGE_SIZE)
-        self.assertEqual(catalog.PARAMETERS["P108"].raw(second_page), 42)
+        self.assertEqual(catalog.PARAMETERS["P74"].raw(second_page), 42)
         self.assertEqual(catalog.parameter_level({}), catalog.USER)
+        self.assertEqual(catalog.parameter_level({"parameter_level": "Fabriek"}), catalog.SPECIALIST)
+
+    async def test_specialist_write_and_recovery_target_only_the_second_page(self):
+        boiler = SimulatedBoiler()
+        with self.assertRaises(ValueError):
+            await boiler.change({"P74": 70}, {"P74": 60}, catalog.INSTALLER)
+        with self.assertRaises(ValueError):
+            await boiler.change({"P7": 2, "P74": 70}, {"P7": 1, "P74": 60}, catalog.SPECIALIST)
+        with self.assertRaises(parameters.WriteError):
+            await boiler.change({"P75": 11}, {"P75": 3}, catalog.SPECIALIST)
+        self.assertFalse(boiler.history)
+
+        updated = await boiler.change({"P74": 70}, {"P74": 60}, catalog.SPECIALIST)
+        self.assertEqual(updated[9], 70)
+        self.assertEqual(updated[-2:], protocol.crc16(updated[:-2]))
+        boiler.fail_next_write = True
+        with self.assertRaises(parameters.WriteError):
+            await boiler.change({"P74": 80}, {"P74": 70}, catalog.SPECIALIST)
+        self.assertEqual(bytes(boiler.second_page), updated)
+        self.assertEqual(bytes(boiler.page), boiler.original)
+        self.assertEqual(boiler.written_bases, [parameters.SECOND_BLOCK] * 3)
 
     async def test_service_exit_failure_is_uncertain(self):
         boiler = SimulatedBoiler()

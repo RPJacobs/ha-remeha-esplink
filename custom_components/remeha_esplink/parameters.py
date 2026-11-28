@@ -8,6 +8,7 @@ from .protocol import ProtocolError, crc16
 BLOCK_SIZE = 16
 BLOCKS_PER_PAGE = PAGE_SIZE // BLOCK_SIZE
 FIRST_BLOCK = 0x14
+SECOND_BLOCK = FIRST_BLOCK + BLOCKS_PER_PAGE
 
 
 class WriteError(ProtocolError):
@@ -24,11 +25,15 @@ def validate_changes(changes, level=USER):
         raise ValueError("Provide at least one parameter")
     for key, value in changes.items():
         parameter = PARAMETERS.get(key)
-        if parameter is None or not parameter.write or parameter.page or parameter.level > level:
+        if parameter is None or not parameter.write or parameter.level > level:
             raise ValueError(f"{key} is niet wijzigbaar op dit parameterniveau")
         minimum, maximum = parameter.limits or (0, len(parameter.choices) - 1)
         if type(value) is not int or not minimum <= value <= maximum:
             raise ValueError(f"{key} requires a whole number from {minimum} to {maximum}")
+    page, *other_pages = {PARAMETERS[key].page for key in changes}
+    if other_pages:
+        raise ValueError("Wijzigingen mogen maar één parameterpagina tegelijk raken")
+    return page
 
 
 class ParameterPort:
@@ -73,38 +78,45 @@ class ParameterPort:
             raise ProtocolError("Parameter page checksum mismatch")
         return bytes(page)
 
-    async def write_page(self, page):
-        """Write exactly four blocks of the first parameter page."""
+    async def write_page(self, page, base=FIRST_BLOCK):
+        """Write the four blocks belonging to the selected parameter page."""
         for index in range(BLOCKS_PER_PAGE):
             start = index * BLOCK_SIZE
-            await self.command(0x11, FIRST_BLOCK + index, page[start : start + BLOCK_SIZE])
+            await self.command(0x11, base + index, page[start : start + BLOCK_SIZE])
             await asyncio.sleep(0.12)
 
-    async def verify(self, expected, reads):
+    async def verify(self, expected, reads, base=FIRST_BLOCK):
         """Compare complete validated pages instead of individual bytes."""
         for _ in range(reads):
             await asyncio.sleep(0.2)
-            if await self.read_page() != expected:
+            if await self.read_page(base) != expected:
                 raise ProtocolError("Parameter readback differs from expected page")
 
     async def change(self, changes, expected, level=USER):
         """Verify the baseline, apply the change and recover on failure."""
-        validate_changes(changes, level)
-        original = await self.read_page()
-        await self.verify(original, 1)
-        if not (20 <= original[0] <= 90 and 40 <= original[1] <= 65):
+        page = validate_changes(changes, level)
+        base = SECOND_BLOCK if page else FIRST_BLOCK
+        first = await self.read_page()
+        if not (20 <= first[0] <= 90 and 40 <= first[1] <= 65):
             raise WriteError("The current page does not match the supported Calenta profile")
+        original = await self.read_page(base) if page else first
+        await self.verify(original, 1, base)
         target = bytearray(original)
         for key, value in changes.items():
             parameter = PARAMETERS[key]
             if expected.get(key) != parameter.raw(original):
                 raise WriteError(f"{key} changed since it was displayed; refresh first")
-            target[parameter.offset] = value & 0xFF
+            target[parameter.offset % PAGE_SIZE] = value & 0xFF
         if changes.keys() & {"P28", "P29"}:
             minimum = PARAMETERS["P28"].raw(target)
             maximum = PARAMETERS["P29"].raw(target)
             if not 2 <= minimum <= maximum <= 10:
                 raise WriteError("De minimale pompsnelheid moet lager dan of gelijk aan de maximale zijn")
+        if changes.keys() & {"P75", "P76"}:
+            minimum = PARAMETERS["P75"].raw(target)
+            maximum = PARAMETERS["P76"].raw(target)
+            if not (1 <= minimum <= maximum <= 15 and maximum >= 3):
+                raise WriteError("De minimale wachttijd mag niet groter zijn dan de maximale")
         target[-2:] = crc16(target[:-2])
         if target == original:
             return original
@@ -113,16 +125,16 @@ class ParameterPort:
             await self.command(0x08, 0x0C)
             await asyncio.sleep(0.2)
             attempted = True
-            await self.write_page(target)
-            await self.verify(target, 2)
+            await self.write_page(target, base)
+            await self.verify(target, 2, base)
             await self.command(0x1F, 0x0C)
-            await self.verify(target, 1)
+            await self.verify(target, 1, base)
         except Exception as error:
             try:
                 if attempted:
                     await self.command(0x08, 0x0C)
-                    await self.write_page(original)
-                    await self.verify(original, 2)
+                    await self.write_page(original, base)
+                    await self.verify(original, 2, base)
             except Exception as restore_error:
                 raise WriteError("Could not verify recovery; further writes disabled", uncertain=True) from restore_error
             finally:
@@ -132,7 +144,7 @@ class ParameterPort:
                     raise WriteError("Could not verify service exit; further writes disabled", uncertain=True) from exit_error
             if attempted:
                 try:
-                    await self.verify(original, 1)
+                    await self.verify(original, 1, base)
                 except Exception as verify_error:
                     raise WriteError("Could not verify restored page; further writes disabled", uncertain=True) from verify_error
             raise WriteError("Write not applied; configuration unchanged or restored") from error

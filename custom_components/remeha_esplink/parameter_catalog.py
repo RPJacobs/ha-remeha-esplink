@@ -2,8 +2,8 @@
 
 from dataclasses import dataclass
 
-USER, INSTALLER, SPECIALIST, FACTORY = range(1, 5)
-LEVELS = ("Gebruiker", "Installateur", "Specialist", "Fabriek")
+USER, INSTALLER, SPECIALIST = range(1, 4)
+LEVELS = ("Gebruiker", "Installateur", "Specialist")
 PARAMETER_LEVEL = "parameter_level"
 PAGE_SIZE = 64
 
@@ -11,6 +11,8 @@ PAGE_SIZE = 64
 def parameter_level(options):
     """Use the user level for existing entries and invalid saved options."""
     level = options.get(PARAMETER_LEVEL)
+    if level == "Fabriek":
+        return SPECIALIST
     return LEVELS.index(level) + 1 if level in LEVELS else USER
 
 
@@ -47,7 +49,7 @@ class Parameter:
 
 
 # The user and installer fields are documented in Calenta 40L manual 126382-10.
-# Specialist and factory offsets below are common to PCU-03 P1, P3, P4 and P5.
+# Specialist offsets below are common to PCU-03 P1, P3, P4 and P5.
 PARAMETERS = {
     "P1": Parameter("Maximale CV-aanvoertemperatuur", 0, USER, "°C", limits=(20, 90), write=True),
     "P2": Parameter("Tapwatertemperatuur", 1, USER, "°C", limits=(60, 65), write=True),
@@ -79,7 +81,7 @@ PARAMETERS = {
     "P37": Parameter("Functie vrijgave-ingang", 36, INSTALLER, choices=("Tapwatervrijgave", "Brandervrijgave")),
     "P38": Parameter("Wachttijd vrijgave", 37, INSTALLER, "s"),
     "P39": Parameter("Schakeltijd externe klep", 38, INSTALLER, "s"),
-    "P40": Parameter("Functie meldrelais", 39, INSTALLER, choices=("Bedrijf", "Storing")),
+    "P40": Parameter("Functie meldrelais", 39, INSTALLER, choices=("Bedrijf", "Storing"), write=True),
     "P41": Parameter("Gasdrukschakelaar aangesloten", 40, INSTALLER, choices=("Nee", "Ja")),
     "P42": Parameter("Warmteterugwinning aangesloten", 41, INSTALLER, choices=("Nee", "Ja")),
     "P43": Parameter("Fase- en nuldraadcontrole", 42, INSTALLER, choices=("Uit", "Aan")),
@@ -96,9 +98,9 @@ PARAMETERS = {
     "P71": Parameter("Doelverschil cv-pomp", 70, SPECIALIST, "°C"),
     "P72": Parameter("Startstand cv-pomp", 71, SPECIALIST, "%"),
     "P73": Parameter("Schakelverschil cv", 72, SPECIALIST, "°C"),
-    "P74": Parameter("Stabilisatietijd cv", 73, SPECIALIST, "s"),
-    "P75": Parameter("Minimale wachttijd voor herstart", 74, SPECIALIST, "min"),
-    "P76": Parameter("Maximale wachttijd voor herstart", 75, SPECIALIST, "min"),
+    "P74": Parameter("Stabilisatietijd cv", 73, SPECIALIST, "s", limits=(10, 180), write=True),
+    "P75": Parameter("Minimale wachttijd voor herstart", 74, SPECIALIST, "min", limits=(1, 15), write=True),
+    "P76": Parameter("Maximale wachttijd voor herstart", 75, SPECIALIST, "min", limits=(3, 15), write=True),
     "P77": Parameter("Absolute toerentalgrens cv", 76, SPECIALIST, "rpm", 100),
     "P78": Parameter("Absolute toerentalgrens tapwater", 77, SPECIALIST, "rpm", 100),
     "P79": Parameter("Doelverschil tapwaterpomp", 78, SPECIALIST, "°C"),
@@ -130,23 +132,4 @@ PARAMETERS = {
     "P105": Parameter("Temperatuurcorrectie voorraadvat", 104, SPECIALIST, "°C"),
     "P106": Parameter("Inschakeldrempel voorraadvatpomp", 105, SPECIALIST, "°C", signed=True),
     "P107": Parameter("Nadraaitijd voorraadvatpomp", 106, SPECIALIST, "s"),
-    "P108": Parameter("Ventilatietijd vóór ontsteking", 107, FACTORY, "s"),
-    "P109": Parameter("Ventilatietijd na branderstop", 108, FACTORY, "s"),
-    "P110": Parameter("Absolute aanvoertemperatuurgrens", 109, FACTORY, "°C"),
-    "P111": Parameter("Ventilatorpulsen", 110, FACTORY),
-    "P112": Parameter("Ventilatorregeling P-factor", 111, FACTORY),
-    "P113": Parameter("Ventilatorregeling I-factor", 112, FACTORY),
-    "P114": Parameter("Cv-regeling P-factor", 113, FACTORY),
-    "P115": Parameter("Cv-regeling I-factor", 114, FACTORY),
-    "P116": Parameter("Cv-regeling bij daling P-factor", 115, FACTORY),
-    "P117": Parameter("Cv-regeling bij daling I-factor", 116, FACTORY),
-    "P118": Parameter("Tapwaterregeling P-factor", 117, FACTORY),
-    "P119": Parameter("Tapwaterregeling I-factor", 118, FACTORY),
-    "P120": Parameter("Cv-pompregeling I-factor", 119, FACTORY),
-    "P121": Parameter("Tapwaterpompregeling I-factor", 120, FACTORY),
-    "P122": Parameter("Ventilatortoerental bij nul vermogen", 121, FACTORY),
-    "P123": Parameter("Vermogensreferentie ventilator", 122, FACTORY),
-    "P124": Parameter("Roodkanaal schermverlichting", 123, FACTORY),
-    "P125": Parameter("Blauwkanaal schermverlichting", 124, FACTORY),
-    "P126": Parameter("Groenkanaal schermverlichting", 125, FACTORY),
 }
