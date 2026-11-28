@@ -1,0 +1,98 @@
+name: Publish Calenta parameter categorization fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+      - name: Apply and test grouped parameter controls
+        run: |
+          base64 --decode <<'PACKAGE' | tar -xz
+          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
+          PACKAGE
+          python3 -m unittest discover -s tests -v
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add custom_components/remeha_esplink/__init__.py custom_components/remeha_esplink/config_flow.py custom_components/remeha_esplink/sensor.py custom_components/remeha_esplink/manifest.json
+          git commit -m 'Keep parameter sensors out of the diagnostic category'
+          git push origin HEAD:main
