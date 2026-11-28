@@ -6,7 +6,9 @@ Read a Remeha Calenta 40L directly from Home Assistant over an ESP-Link serial T
 
 ## Installation
 
-1. Add this repository to HACS as an **Integration**, install **Remeha ESP-Link**, and restart Home Assistant.
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg?owner=RPJacobs&repository=ha-remeha-esplink&category=integration)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RPJacobs&repository=ha-remeha-esplink&category=integration)
+
+1. Open **Remeha ESP-Link** with the button, or add this repository to HACS manually as an **Integration**. Install it and restart Home Assistant.
 2. Go to **Settings → Devices & services → Add integration → Remeha ESP-Link**. Enter the ESP-Link host and port. The default port is **23**, and the tested serial speed is **9600 baud**.
 3. In Home Assistant 2026.5 or newer, go to **Settings → Dashboards → Add dashboard → Community dashboards** and pick **Boiler · Remeha ESP-Link**. Refresh the browser if the option has not appeared yet.
 
