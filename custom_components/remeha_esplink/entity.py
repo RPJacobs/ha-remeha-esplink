@@ -24,6 +24,6 @@ class BoilerEntity(CoordinatorEntity):
         self._key = key
 
     @property
-    def value(self):
+    def reading(self):
         """Return the latest decoded value."""
         return self.coordinator.data.get(self._key)

@@ -75,4 +75,4 @@ class BoilerSensor(BoilerEntity, SensorEntity):
     @property
     def native_value(self):
         """Return the reading with its native unit."""
-        return self.value
+        return self.reading

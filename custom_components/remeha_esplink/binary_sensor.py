@@ -27,4 +27,4 @@ class BoilerBinarySensor(BoilerEntity, BinarySensorEntity):
     @property
     def is_on(self):
         """Return the actual signal, never a decorative flame state."""
-        return self.value
+        return self.reading
