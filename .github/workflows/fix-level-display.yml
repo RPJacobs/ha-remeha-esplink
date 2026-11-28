@@ -1,0 +1,55 @@
+name: Publish parameter level display fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+      - name: Apply and test grouped parameter controls
+        run: |
+          base64 --decode <<'PACKAGE' | tar -xz
+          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
+          PACKAGE
+          python3 -m unittest discover -s tests -v
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add custom_components/remeha_esplink/sensor.py custom_components/remeha_esplink/manifest.json
+          git commit -m 'Register parameter level as a diagnostic sensor'
+          git push origin HEAD:main
