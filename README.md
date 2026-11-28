@@ -1,6 +1,8 @@
 # Remeha ESP-Link voor Home Assistant
 
-Een lokale HACS-integratie voor een Remeha Calenta 40L via de transparante TCP-brug van ESP-Link. Home Assistant leest rechtstreeks de ketel uit, zonder PHP, MQTT of een webdashboard.
+[English](README.en.md) · [Deutsch](README.de.md)
+
+Een lokale HACS-integratie voor de Remeha Calenta 40L. Home Assistant leest de ketel rechtstreeks uit via de seriële TCP-brug van ESP-Link. De integratie bevat een optioneel dashboard en ondersteunt Nederlands, Engels en Duits.
 
 ## Installeren
 
@@ -15,9 +17,13 @@ De ESP-Link-brug kan verkeer van verschillende clients mengen. Gebruik tijdens n
 
 ## Keteldashboard
 
-Het dashboard zit bij de integratie. Open in Home Assistant 2026.5 of nieuwer **Instellingen → Dashboards → Dashboard toevoegen** en kies onder **Communitydashboards** voor **Ketel · Remeha ESP-Link**. Herlaad de browser na installatie of een update om de nieuwe keuze te zien.
+Open in Home Assistant 2026.5 of nieuwer **Instellingen → Dashboards → Dashboard toevoegen** en kies bij de communitydashboards **Ketel · Remeha ESP-Link**. De naam in de kiezer kan bij een Engelstalige of Duitstalige interface **Boiler** of **Heizkessel** zijn. Herlaad de browser na installatie of een update om de keuze te zien.
 
-Het kijkglas, de grafiek, de diagnose en het parametertabblad gebruiken de eigen Remeha-entiteiten van je installatie. De opties van Remeha ESP-Link bepalen welke parameterniveaus zichtbaar zijn en welke wijzigingen zijn toegestaan.
+Het kijkglas, de grafiek, de diagnose en de parameters gebruiken de Remeha-entiteiten van je eigen installatie. Temperatuurverschillen worden weergegeven in °C. Een verschil van 1 °C komt overeen met 1 K.
+
+![Keteldashboard met kijkglas, aanvoer, retour en branderstatus](docs/screenshots/ketel-dashboard.jpg)
+
+![Parametertabblad met instellingen voor Gebruiker en Installateur](docs/screenshots/ketel-parameters.jpg)
 
 Je kunt het dashboard ook vanuit een leeg dashboard via de ruwe configuratie-editor toevoegen. Plaats op Home Assistant vóór 2026.5 deze configuratie in de editor:
 
@@ -42,4 +48,4 @@ Beveiligingen, verbrandingsinstellingen en revisiespecifieke parameters hebben g
 
 Home Assistant zet de eigen statuspeilingen tijdelijk stil tijdens een schrijftransactie, controleert de volledige parameterpagina vóór en na de wijziging en probeert bij een fout de oorspronkelijke pagina te herstellen. Als herstel of het verlaten van servicemodus niet kan worden bevestigd, blokkeert de integratie verdere wijzigingen, ook na een herstart. Controleer dan de ketel ter plaatse voordat je schrijfacties weer vrijgeeft.
 
-De integratie migreert geen bestaande Home Assistant-entiteiten of dashboards.
+Het meegeleverde dashboard is optioneel. Een eigen dashboard kun je blijven gebruiken.

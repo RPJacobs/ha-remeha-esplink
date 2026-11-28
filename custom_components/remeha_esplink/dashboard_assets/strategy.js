@@ -1,5 +1,44 @@
 const strategyType = "remeha-esplink-ketel";
 const layoutUrl = new URL("./layout.json", import.meta.url);
+const translationsUrl = new URL("./labels.json", import.meta.url);
+
+export function localizeLayout(value, language, translation) {
+  if (Array.isArray(value)) return value.map((item) => localizeLayout(item, language, translation));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, localizeLayout(item, language, translation)])
+    );
+  }
+  if (typeof value !== "string" || !translation) return value;
+  const { labels, diagnostics } = translation;
+  if (value.includes("Geen actuele meting")) {
+    const phrases = JSON.stringify(diagnostics);
+    const content = value
+      .replace(/\*\*([^*]+)\*\*/g, (_, text) => `**${labels[text] ?? text}**`)
+      .replaceAll("Geen actuele meting", labels["Geen actuele meting"])
+      .replace(/states\('(@\w+_description)'\) if/g, (_, entity) => {
+        const state = `states('${entity}')`;
+        return `diagnostics.get(${state}, ${state}) if`;
+      });
+    return `{% set diagnostics = ${phrases} %}\n${content}`;
+  }
+  if (value.includes("Hoogste niveau")) {
+    const levels = Object.fromEntries(
+      ["Gebruiker", "Installateur", "Specialist"].map((level) => [level, labels[level]])
+    );
+    return value
+      .replace("Hoogste niveau", labels["Hoogste niveau"])
+      .replace("Wijzig het niveau bij Remeha ESP-Link", labels["Wijzig het niveau bij Remeha ESP-Link"])
+      .replace(
+        /state_attr\('@parameter_level', 'niveau'\) or 'wordt geladen'/,
+        `${JSON.stringify(levels)}.get(state_attr('@parameter_level', 'niveau'), ${JSON.stringify(labels["wordt geladen"])})`
+      );
+  }
+  if (/\/kijkglas-(?:[6-9]|10|11)\.svg$/.test(value)) {
+    return value.replace(/\.svg$/, `-${language}.svg`);
+  }
+  return labels[value] ?? value;
+}
 
 export function bindEntities(value, entities) {
   if (Array.isArray(value)) {
@@ -26,9 +65,15 @@ class KetelDashboardStrategy extends HTMLElement {
   static async generate(config, hass) {
     const request = { type: "remeha_esplink/dashboard/entities" };
     if (config.entry_id) request.entry_id = config.entry_id;
-    const entities = await hass.callWS(request);
+    const language = (hass.locale?.language ?? hass.language ?? "nl").split("-")[0];
+    const [entities, translations] = await Promise.all([
+      hass.callWS(request),
+      language === "nl"
+        ? undefined : fetch(translationsUrl).then((response) => response.ok ? response.json() : undefined),
+    ]);
+    const translation = translations?.[language] ?? translations?.en;
     if (!Object.keys(entities).length) {
-      return {
+      return localizeLayout({
         title: "Ketel",
         views: [{
           title: "Ketel",
@@ -38,23 +83,32 @@ class KetelDashboardStrategy extends HTMLElement {
             content: "Voeg eerst Remeha ESP-Link toe via Instellingen → Apparaten & diensten.",
           }],
         }],
-      };
+      }, language, translation);
     }
     const response = await fetch(layoutUrl);
     if (!response.ok) throw new Error("Het Ketel-dashboard kon niet worden geladen.");
-    return bindEntities(await response.json(), entities);
+    return bindEntities(localizeLayout(await response.json(), translation && (
+      translations[language] ? language : "en"
+    ), translation), entities);
   }
 }
 
 const element = `ll-strategy-dashboard-${strategyType}`;
 if (!customElements.get(element)) {
+  const browserLanguage = (document.documentElement.lang || navigator.language).split("-")[0];
+  const pickerText = {
+    nl: ["Ketel", "Kijkglas, live ketelwaarden, diagnose en parameters."],
+    en: ["Boiler", "Sight glass, live readings, diagnostics and parameters."],
+    de: ["Heizkessel", "Schauglas, Live-Messwerte, Diagnose und Parameter."],
+  };
+  const [name, description] = pickerText[browserLanguage] ?? pickerText.en;
   customElements.define(element, KetelDashboardStrategy);
   window.customStrategies = window.customStrategies || [];
   window.customStrategies.push({
     type: strategyType,
     strategyType: "dashboard",
-    name: "Ketel · Remeha ESP-Link",
-    description: "Kijkglas, live ketelwaarden, diagnose en parameters.",
+    name: `${name} · Remeha ESP-Link`,
+    description,
     documentationURL: "https://github.com/RPJacobs/ha-remeha-esplink#keteldashboard",
   });
 }

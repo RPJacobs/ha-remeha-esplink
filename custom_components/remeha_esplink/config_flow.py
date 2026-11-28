@@ -6,6 +6,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import callback
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig
 
 from . import CONTROL_ENABLED, DOMAIN, POLL_ERRORS
 from .parameter_catalog import LEVELS, PARAMETER_LEVEL, parameter_level
@@ -70,6 +71,8 @@ class RemehaOptionsFlow(config_entries.OptionsFlowWithReload):
                 vol.Required(
                     PARAMETER_LEVEL,
                     default=LEVELS[parameter_level(self.config_entry.options) - 1],
-                ): vol.In(LEVELS),
+                ): SelectSelector(SelectSelectorConfig(
+                    options=list(LEVELS), translation_key=PARAMETER_LEVEL,
+                )),
             }),
         )

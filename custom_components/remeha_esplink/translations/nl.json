@@ -29,5 +29,378 @@
         }
       }
     }
+  },
+  "entity": {
+    "sensor": {
+      "flow_temperature": {
+        "name": "Aanvoertemperatuur"
+      },
+      "return_temperature": {
+        "name": "Retourtemperatuur"
+      },
+      "dhw_inlet_temperature": {
+        "name": "Koudwaterinlaat"
+      },
+      "outdoor_temperature": {
+        "name": "Buitentemperatuur"
+      },
+      "cylinder_temperature": {
+        "name": "Boilervattemperatuur"
+      },
+      "boiler_temperature": {
+        "name": "Keteltemperatuur"
+      },
+      "room_temperature": {
+        "name": "Ruimtetemperatuur"
+      },
+      "ch_setpoint": {
+        "name": "CV-setpoint"
+      },
+      "dhw_setpoint": {
+        "name": "Warmwater-setpoint"
+      },
+      "room_setpoint": {
+        "name": "Ruimte-setpoint"
+      },
+      "internal_setpoint": {
+        "name": "Intern setpoint"
+      },
+      "control_temperature": {
+        "name": "Ketelregeling temperatuur"
+      },
+      "solar_temperature": {
+        "name": "Zonnecollectortemperatuur"
+      },
+      "temperature_difference": {
+        "name": "Temperatuurverschil"
+      },
+      "pressure": {
+        "name": "Waterdruk"
+      },
+      "pump_speed": {
+        "name": "Pompsnelheid"
+      },
+      "fan_speed": {
+        "name": "Ventilatortoerental"
+      },
+      "fan_setpoint": {
+        "name": "Ventilator-setpoint"
+      },
+      "burner_power": {
+        "name": "Brandervermogen"
+      },
+      "available_power": {
+        "name": "Beschikbaar vermogen"
+      },
+      "ionisation_current": {
+        "name": "Ionisatiestroom"
+      },
+      "dhw_flow_rate": {
+        "name": "Warmwaterdebiet"
+      },
+      "status_code": {
+        "name": "Statuscode"
+      },
+      "status_code_description": {
+        "name": "Ketelbedrijf"
+      },
+      "substatus_code": {
+        "name": "Substatuscode"
+      },
+      "substatus_code_description": {
+        "name": "Bedrijfsfase"
+      },
+      "blocking_code": {
+        "name": "Blokkeringscode"
+      },
+      "blocking_code_description": {
+        "name": "Tijdelijke blokkering"
+      },
+      "lockout_code": {
+        "name": "Vergrendelingscode"
+      },
+      "lockout_code_description": {
+        "name": "Vergrendeling"
+      },
+      "three_way_valve": {
+        "name": "Driewegklep"
+      },
+      "three_way_valve_description": {
+        "name": "Stand driewegklep"
+      },
+      "parameter_level": {
+        "name": "Parameterniveau"
+      },
+      "p17": {
+        "name": "P17 · Maximaal ventilatortoerental cv"
+      },
+      "p18": {
+        "name": "P18 · Maximaal ventilatortoerental tapwater"
+      },
+      "p19": {
+        "name": "P19 · Minimaal ventilatortoerental"
+      },
+      "p20": {
+        "name": "P20 · Correctiewaarde minimumtoerental"
+      },
+      "p21": {
+        "name": "P21 · Ventilatortoerental bij start"
+      },
+      "p22": {
+        "name": "P22 · Minimumwaterdruk"
+      },
+      "p30": {
+        "name": "P30 · Temperatuur vorstbeveiliging"
+      },
+      "p31": {
+        "name": "P31 · Legionellabeveiliging"
+      },
+      "p34": {
+        "name": "P34 · Stand driewegklep in rust"
+      },
+      "p35": {
+        "name": "P35 · Keteluitvoering"
+      },
+      "p36": {
+        "name": "P36 · Functie blokkerende ingang"
+      },
+      "p37": {
+        "name": "P37 · Functie vrijgave-ingang"
+      },
+      "p38": {
+        "name": "P38 · Wachttijd vrijgave"
+      },
+      "p39": {
+        "name": "P39 · Schakeltijd externe klep"
+      },
+      "p41": {
+        "name": "P41 · Gasdrukschakelaar aangesloten"
+      },
+      "p42": {
+        "name": "P42 · Warmteterugwinning aangesloten"
+      },
+      "p43": {
+        "name": "P43 · Fase- en nuldraadcontrole"
+      },
+      "p44": {
+        "name": "P44 · Type servicemelding"
+      },
+      "p45": {
+        "name": "P45 · Bedrijfsuren tot servicemelding"
+      },
+      "p46": {
+        "name": "P46 · Branderuren tot servicemelding"
+      },
+      "p62": {
+        "name": "P62 · Tapwaterdebiet bij minimumtoerental"
+      },
+      "p65": {
+        "name": "P65 · Aantal ontluchtingscycli"
+      },
+      "p66": {
+        "name": "P66 · Grens 1 voor temperatuurstijging"
+      },
+      "p67": {
+        "name": "P67 · Grens 2 voor temperatuurstijging"
+      },
+      "p68": {
+        "name": "P68 · Grens 3 voor temperatuurstijging"
+      },
+      "p69": {
+        "name": "P69 · Grensverschil tussen aanvoer en retour"
+      },
+      "p70": {
+        "name": "P70 · Temperatuurgrens voor moduleren"
+      },
+      "p71": {
+        "name": "P71 · Doelverschil cv-pomp"
+      },
+      "p72": {
+        "name": "P72 · Startstand cv-pomp"
+      },
+      "p77": {
+        "name": "P77 · Absolute toerentalgrens cv"
+      },
+      "p78": {
+        "name": "P78 · Absolute toerentalgrens tapwater"
+      },
+      "p79": {
+        "name": "P79 · Doelverschil tapwaterpomp"
+      },
+      "p80": {
+        "name": "P80 · Minimale snelheid tapwaterpomp"
+      },
+      "p81": {
+        "name": "P81 · Maximale snelheid tapwaterpomp"
+      },
+      "p82": {
+        "name": "P82 · Startstand tapwaterpomp"
+      },
+      "p83": {
+        "name": "P83 · Opwarminterval cv"
+      },
+      "p84": {
+        "name": "P84 · Opwarminterval warmhouden"
+      },
+      "p85": {
+        "name": "P85 · Schakelverschil warmhouden"
+      },
+      "p86": {
+        "name": "P86 · Correctie warmhoudtemperatuur"
+      },
+      "p87": {
+        "name": "P87 · Verhoging inschakelpunt tapwater"
+      },
+      "p88": {
+        "name": "P88 · Schakelverschil tapwater"
+      },
+      "p89": {
+        "name": "P89 · Temperatuurcorrectie tapwater"
+      },
+      "p90": {
+        "name": "P90 · Correctie platenwisselaar"
+      },
+      "p91": {
+        "name": "P91 · Verhouding aanvoer-retour bij tapwaterpomp op 20%"
+      },
+      "p92": {
+        "name": "P92 · Verhouding aanvoer-retour bij tapwaterpomp op 100%"
+      },
+      "p93": {
+        "name": "P93 · Vertraging tapwaterpomp"
+      },
+      "p95": {
+        "name": "P95 · Regelfactor tapwater"
+      },
+      "p96": {
+        "name": "P96 · Minimumdebiet voor tapdetectie"
+      },
+      "p97": {
+        "name": "P97 · Type tapwatersensor"
+      },
+      "p98": {
+        "name": "P98 · Timing tapdetectie"
+      },
+      "p99": {
+        "name": "P99 · Stabilisatietijd tapwater"
+      },
+      "p100": {
+        "name": "P100 · Temperatuurstijging tapwater"
+      },
+      "p101": {
+        "name": "P101 · Uitschakelgrens tapwaterbooster"
+      },
+      "p102": {
+        "name": "P102 · Tapwaterregelaar bij start"
+      },
+      "p103": {
+        "name": "P103 · Voorsturing tapwater"
+      },
+      "p104": {
+        "name": "P104 · Tapwaterregeling bij debietverandering"
+      },
+      "p105": {
+        "name": "P105 · Temperatuurcorrectie voorraadvat"
+      },
+      "p106": {
+        "name": "P106 · Inschakeldrempel voorraadvatpomp"
+      },
+      "p107": {
+        "name": "P107 · Nadraaitijd voorraadvatpomp"
+      }
+    },
+    "binary_sensor": {
+      "burner": {
+        "name": "Brander actief"
+      },
+      "flame_detected": {
+        "name": "Vlam gedetecteerd"
+      },
+      "ch_demand": {
+        "name": "Cv-vraag"
+      },
+      "dhw_demand": {
+        "name": "Warmwatervraag"
+      }
+    },
+    "number": {
+      "p1": {
+        "name": "Maximale CV-aanvoertemperatuur"
+      },
+      "p2": {
+        "name": "Tapwatertemperatuur"
+      },
+      "p7": {
+        "name": "P7 · Pompnadraaitijd cv"
+      },
+      "p23": {
+        "name": "P23 · Maximale aanvoertemperatuur systeem"
+      },
+      "p25": {
+        "name": "P25 · Buitentemperatuur bij voetpunt stooklijn"
+      },
+      "p26": {
+        "name": "P26 · Aanvoertemperatuur bij voetpunt stooklijn"
+      },
+      "p27": {
+        "name": "P27 · Minimum buitentemperatuur stooklijn"
+      },
+      "p28": {
+        "name": "P28 · Minimale pompsnelheid cv"
+      },
+      "p29": {
+        "name": "P29 · Maximale pompsnelheid cv"
+      },
+      "p32": {
+        "name": "P32 · Verhoging setpunt voorraadvat"
+      },
+      "p33": {
+        "name": "P33 · Inschakelverschil voorraadvat"
+      },
+      "p73": {
+        "name": "P73 · Schakelverschil cv"
+      },
+      "p74": {
+        "name": "P74 · Stabilisatietijd cv"
+      },
+      "p75": {
+        "name": "P75 · Minimale wachttijd voor herstart"
+      },
+      "p76": {
+        "name": "P76 · Maximale wachttijd voor herstart"
+      },
+      "p94": {
+        "name": "P94 · Nadraaitijd tapwaterpomp"
+      }
+    },
+    "select": {
+      "p3": {
+        "name": "P3 · Cv en tapwater"
+      },
+      "p4": {
+        "name": "P4 · Tapwatercomfort"
+      },
+      "p5": {
+        "name": "P5 · Anticipatie aan-uitthermostaat"
+      },
+      "p6": {
+        "name": "P6 · Schermweergave ketel"
+      },
+      "p8": {
+        "name": "P8 · Schermhelderheid ketel"
+      },
+      "p40": {
+        "name": "P40 · Functie meldrelais"
+      }
+    }
+  },
+  "selector": {
+    "parameter_level": {
+      "options": {
+        "Gebruiker": "Gebruiker",
+        "Installateur": "Installateur",
+        "Specialist": "Specialist"
+      }
+    }
   }
 }

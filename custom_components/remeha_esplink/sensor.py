@@ -25,7 +25,7 @@ TEMPERATURES = {
 }
 
 NUMERIC = {
-    "temperature_difference": ("Temperatuurverschil", "K", None),
+    "temperature_difference": ("Temperatuurverschil", UnitOfTemperature.CELSIUS, None),
     "pressure": ("Waterdruk", UnitOfPressure.BAR, SensorDeviceClass.PRESSURE),
     "pump_speed": ("Pompsnelheid", PERCENTAGE, None),
     "fan_speed": ("Ventilatortoerental", "rpm", None),

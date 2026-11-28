@@ -16,7 +16,8 @@ class BoilerEntity(CoordinatorEntity):
     def __init__(self, entry, key, name):
         super().__init__(entry.runtime_data)
         self._attr_unique_id = f"{entry.entry_id}_{key}"
-        self._attr_name = name
+        self._attr_translation_key = key.lower()
+        self._fallback_name = name
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name="Remeha Calenta",
@@ -24,6 +25,11 @@ class BoilerEntity(CoordinatorEntity):
             model="Calenta 40L (ESP-Link)",
         )
         self._key = key
+
+    @property
+    def name(self):
+        """Use the configured Home Assistant language, with a Dutch fallback."""
+        return super().name or self._fallback_name
 
     @property
     def reading(self):

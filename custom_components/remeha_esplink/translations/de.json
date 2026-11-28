@@ -1,0 +1,601 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit ESP-Link verbinden",
+        "description": "Gib den Hostnamen oder die IP-Adresse und den Port der seriellen TCP-Brücke ein.",
+        "data": {
+          "host": "ESP-Link-Host",
+          "port": "TCP-Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine gültige Antwort vom Calenta. Prüfe die Brücke, Baudrate und Netzwerkverbindung.",
+      "invalid_host": "Gib eine IP-Adresse oder einen Hostnamen ohne URL-Schema ein."
+    },
+    "abort": {
+      "already_configured": "Diese ESP-Link-Verbindung ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kesselbedienung",
+        "description": "Wähle die höchste Parameterebene. Unterstützte Einstellungen lassen sich ändern. Verbrennungs- und Sicherheitseinstellungen sind nur lesbar.",
+        "data": {
+          "enable_parameter_writes": "Änderungen zulassen (nur Home Assistant verwendet ESP-Link)",
+          "parameter_level": "Höchste Parameterebene"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "flow_temperature": {
+        "name": "Vorlauftemperatur"
+      },
+      "return_temperature": {
+        "name": "Rücklauftemperatur"
+      },
+      "dhw_inlet_temperature": {
+        "name": "Kaltwassereinlauftemperatur"
+      },
+      "outdoor_temperature": {
+        "name": "Außentemperatur"
+      },
+      "cylinder_temperature": {
+        "name": "Speichertemperatur"
+      },
+      "boiler_temperature": {
+        "name": "Kesseltemperatur"
+      },
+      "room_temperature": {
+        "name": "Raumtemperatur"
+      },
+      "ch_setpoint": {
+        "name": "Heizungssollwert"
+      },
+      "dhw_setpoint": {
+        "name": "Warmwassersollwert"
+      },
+      "room_setpoint": {
+        "name": "Raumsollwert"
+      },
+      "internal_setpoint": {
+        "name": "Interner Sollwert"
+      },
+      "control_temperature": {
+        "name": "Kesselregeltemperatur"
+      },
+      "solar_temperature": {
+        "name": "Solarkollektortemperatur"
+      },
+      "temperature_difference": {
+        "name": "Temperaturdifferenz zwischen Vorlauf und Rücklauf"
+      },
+      "pressure": {
+        "name": "Wasserdruck"
+      },
+      "pump_speed": {
+        "name": "Pumpendrehzahl"
+      },
+      "fan_speed": {
+        "name": "Gebläsedrehzahl"
+      },
+      "fan_setpoint": {
+        "name": "Gebläsesolldrehzahl"
+      },
+      "burner_power": {
+        "name": "Brennerleistung"
+      },
+      "available_power": {
+        "name": "Verfügbare Leistung"
+      },
+      "ionisation_current": {
+        "name": "Ionisationsstrom"
+      },
+      "dhw_flow_rate": {
+        "name": "Warmwasserdurchfluss"
+      },
+      "status_code": {
+        "name": "Betriebsstatuscode"
+      },
+      "status_code_description": {
+        "name": "Betriebsstatus",
+        "state": {
+          "Ketel staat stand-by": "Heizkessel in Bereitschaft",
+          "Ketel bereidt een start voor": "Heizkessel bereitet den Start vor",
+          "Brander start op": "Brenner startet",
+          "Brander verwarmt de cv": "Brenner heizt den Heizkreis",
+          "Brander verwarmt het tapwater": "Brenner erwärmt das Warmwasser",
+          "Brander schakelt uit": "Brenner schaltet ab",
+          "Warmtevraag is voorbij": "Wärmeanforderung beendet",
+          "Brander pauzeert door de regeling": "Regelung unterbricht den Brennerbetrieb",
+          "Ketel is tijdelijk geblokkeerd": "Heizkessel vorübergehend gesperrt",
+          "Ketel draait het ontluchtingsprogramma": "Heizkessel führt das Entlüftungsprogramm aus"
+        }
+      },
+      "substatus_code": {
+        "name": "Betriebsphasencode"
+      },
+      "substatus_code_description": {
+        "name": "Betriebsphase",
+        "state": {
+          "Ketel staat stand-by": "Heizkessel in Bereitschaft",
+          "Ketel wacht om snel achter elkaar starten te voorkomen": "Heizkessel wartet zur Vermeidung häufiger Starts",
+          "Driewegklep wisselt van stand": "Dreiwegeventil schaltet um",
+          "Circulatiepomp start": "Umwälzpumpe startet",
+          "Ketel wacht op de juiste temperaturen om te ontsteken": "Heizkessel wartet auf die für die Zündung erforderlichen Temperaturen",
+          "Ketel opent een externe klep": "Heizkessel öffnet ein externes Ventil",
+          "Ventilator gaat sneller draaien": "Gebläsedrehzahl steigt",
+          "Ventilator spoelt vóór de ontsteking": "Gebläse spült vor der Zündung",
+          "Ketel wacht op toestemming om te starten": "Heizkessel wartet auf die Startfreigabe",
+          "Ketel schakelt de brander in": "Heizkessel schaltet den Brenner ein",
+          "Brander bereidt ontsteking voor": "Brenner bereitet die Zündung vor",
+          "Brander ontsteekt": "Brenner zündet",
+          "Ketel controleert of er een vlam is": "Heizkessel prüft das Flammensignal",
+          "Ventilator spoelt tussen ontstekingspogingen": "Gebläse spült zwischen Zündversuchen",
+          "Ketel regelt de watertemperatuur": "Heizkessel regelt die Wassertemperatur",
+          "Ketel begrenst de verwarming vanwege het temperatuurverschil tussen aanvoer en retour": "Heizkessel begrenzt die Leistung wegen der Temperaturdifferenz zwischen Vorlauf und Rücklauf",
+          "Ketel stuurt het brandervermogen bij": "Heizkessel passt die Brennerleistung an",
+          "Water warmt snel op. Ketel verlaagt het vermogen": "Wasser erwärmt sich schnell. Der Heizkessel reduziert die Leistung",
+          "Water warmt snel op. Ketel draait op laag vermogen": "Wasser erwärmt sich schnell. Der Heizkessel läuft mit geringer Leistung",
+          "Water warmt te snel op. Ketel blokkeert tijdelijk": "Wasser erwärmt sich zu schnell. Der Heizkessel ist vorübergehend gesperrt",
+          "Ketel verhoogt het vermogen om de vlam stabiel te houden": "Heizkessel erhöht die Leistung zur Stabilisierung der Flamme",
+          "Ketel wacht tot de temperatuur stabiel is": "Heizkessel wartet auf eine stabile Temperatur",
+          "Ketel start vanuit koude toestand": "Heizkessel führt einen Kaltstart aus",
+          "Brander is uit": "Brenner ist aus",
+          "Ventilator draait nog even door": "Gebläse läuft nach",
+          "Ketel sluit een externe klep": "Heizkessel schließt ein externes Ventil",
+          "Ketel bewaakt de rookgasrecirculatie": "Heizkessel überwacht die Abgasrückführung",
+          "Ventilator stopt": "Gebläse stoppt",
+          "Circulatiepomp draait nog even door": "Umwälzpumpe läuft nach",
+          "Circulatiepomp is uit": "Umwälzpumpe ist aus",
+          "Wachttijd voor een volgende branderstart gaat in": "Wartezeit vor dem nächsten Brennerstart beginnt",
+          "Ketel meldt een fout in de instellingen": "Heizkessel meldet einen Einstellungsfehler",
+          "Aanvoerwater is heter dan de grenswaarde": "Vorlaufwasser hat die Temperaturgrenze überschritten",
+          "Aanvoerwater warmt te snel op": "Vorlaufwasser erwärmt sich zu schnell",
+          "Aanvoer en retour verschillen te veel in temperatuur": "Temperaturdifferenz zwischen Vorlauf und Rücklauf ist zu groß",
+          "Ketel wacht op een extern vrijgavesignaal": "Heizkessel wartet auf ein externes Freigabesignal",
+          "Fase en nul van de voeding zijn verwisseld": "Phase und Neutralleiter sind vertauscht",
+          "Een extern signaal blokkeert de ketel": "Ein externes Signal sperrt den Heizkessel",
+          "Externe blokkering of vorstbeveiliging is actief": "Externe Sperre oder Frostschutz ist aktiv",
+          "Geen goede verbinding met de uitbreidingsprint": "Kommunikation mit der Erweiterungsplatine gestört",
+          "Cv-waterdruk is te laag": "Heizungswasserdruck ist zu niedrig",
+          "Gasdruk is te laag": "Gasdruck ist zu niedrig",
+          "Veiligheidsprint wordt niet herkend of is verkeerd ingesteld": "Sicherheitsplatine wird nicht erkannt oder ist falsch konfiguriert",
+          "Fout in de standaardinstellingen van de ketel": "Fehler in den Standard-Kesseleinstellungen",
+          "Geheugenmodule wordt niet herkend of is verkeerd ingesteld": "Speichermodul wird nicht erkannt oder ist falsch konfiguriert",
+          "Ketel herkent de toestelinstellingen niet": "Heizkessel erkennt die Geräteeinstellungen nicht",
+          "Ketel initialiseert de instellingen": "Heizkessel initialisiert die Einstellungen",
+          "Geen goede verbinding met de veiligheidsprint": "Kommunikation mit der Sicherheitsplatine gestört",
+          "Brander is tijdens bedrijf zijn vlam kwijtgeraakt": "Flammenausfall während des Brennerbetriebs",
+          "Veiligheidsprint meldt een interne fout": "Sicherheitsplatine meldet einen internen Fehler",
+          "Geen actieve blokkering": "Keine aktive Sperre",
+          "Ketel wacht tot de brander weer mag starten": "Heizkessel wartet auf die Brennerfreigabe"
+        }
+      },
+      "blocking_code": {
+        "name": "Sperrcode"
+      },
+      "blocking_code_description": {
+        "name": "Vorübergehende Sperre",
+        "state": {
+          "Ketel meldt een fout in de instellingen": "Heizkessel meldet einen Einstellungsfehler",
+          "Aanvoerwater is heter dan de grenswaarde": "Vorlaufwasser hat die Temperaturgrenze überschritten",
+          "Aanvoerwater warmt te snel op": "Vorlaufwasser erwärmt sich zu schnell",
+          "Aanvoer en retour verschillen te veel in temperatuur": "Temperaturdifferenz zwischen Vorlauf und Rücklauf ist zu groß",
+          "Ketel wacht op een extern vrijgavesignaal": "Heizkessel wartet auf ein externes Freigabesignal",
+          "Fase en nul van de voeding zijn verwisseld": "Phase und Neutralleiter sind vertauscht",
+          "Een extern signaal blokkeert de ketel": "Ein externes Signal sperrt den Heizkessel",
+          "Externe blokkering of vorstbeveiliging is actief": "Externe Sperre oder Frostschutz ist aktiv",
+          "Geen goede verbinding met de uitbreidingsprint": "Kommunikation mit der Erweiterungsplatine gestört",
+          "Cv-waterdruk is te laag": "Heizungswasserdruck ist zu niedrig",
+          "Gasdruk is te laag": "Gasdruck ist zu niedrig",
+          "Veiligheidsprint wordt niet herkend of is verkeerd ingesteld": "Sicherheitsplatine wird nicht erkannt oder ist falsch konfiguriert",
+          "Fout in de standaardinstellingen van de ketel": "Fehler in den Standard-Kesseleinstellungen",
+          "Geheugenmodule wordt niet herkend of is verkeerd ingesteld": "Speichermodul wird nicht erkannt oder ist falsch konfiguriert",
+          "Ketel herkent de toestelinstellingen niet": "Heizkessel erkennt die Geräteeinstellungen nicht",
+          "Ketel initialiseert de instellingen": "Heizkessel initialisiert die Einstellungen",
+          "Geen goede verbinding met de veiligheidsprint": "Kommunikation mit der Sicherheitsplatine gestört",
+          "Brander is tijdens bedrijf zijn vlam kwijtgeraakt": "Flammenausfall während des Brennerbetriebs",
+          "Veiligheidsprint meldt een interne fout": "Sicherheitsplatine meldet einen internen Fehler",
+          "Geen actieve blokkering": "Keine aktive Sperre"
+        }
+      },
+      "lockout_code": {
+        "name": "Verriegelungscode"
+      },
+      "lockout_code_description": {
+        "name": "Verriegelung",
+        "state": {
+          "Geheugenmodule voor instellingen ontbreekt": "Speichermodul für Einstellungen fehlt",
+          "Ketel meldt ongeldige veiligheidsinstellingen": "Heizkessel meldet ungültige Sicherheitseinstellungen",
+          "Kortsluiting in de aanvoersensor": "Kurzschluss am Vorlauffühler",
+          "Verbinding met de aanvoersensor is onderbroken": "Stromkreis des Vorlauffühlers ist unterbrochen",
+          "Warmtewisselaar is te koud": "Wärmetauscher ist zu kalt",
+          "Warmtewisselaar is te heet": "Wärmetauscher ist zu heiß",
+          "Kortsluiting in de retoursensor": "Kurzschluss am Rücklauffühler",
+          "Verbinding met de retoursensor is onderbroken": "Stromkreis des Rücklauffühlers ist unterbrochen",
+          "Retourwater is te koud": "Rücklaufwasser ist zu kalt",
+          "Retourwater is te heet": "Rücklaufwasser ist zu heiß",
+          "Aanvoer en retour verschillen te veel in temperatuur": "Temperaturdifferenz zwischen Vorlauf und Rücklauf ist zu groß",
+          "Beveiliging is ingegrepen omdat de warmtewisselaar te heet is": "Sicherheitsabschaltung wegen Übertemperatur am Wärmetauscher",
+          "Brander kon vijf keer achter elkaar niet starten": "Brennerstart fünfmal hintereinander fehlgeschlagen",
+          "Ketel meet ten onrechte een vlamsignaal": "Heizkessel hat ein unerwartetes Flammensignal erkannt",
+          "Veiligheidsprint meldt een fout bij de gasklep": "Sicherheitsplatine meldet eine Störung am Gasventil",
+          "Ventilator meldt een storing": "Gebläse meldet eine Störung",
+          "Ketel detecteert verwisselde aanvoer en retour": "Heizkessel erkennt vertauschten Vorlauf und Rücklauf",
+          "Brander is vijf keer zijn vlam kwijtgeraakt": "Fünf Flammenausfälle im Brennerbetrieb",
+          "Geen goede verbinding met de veiligheidsprint": "Kommunikation mit der Sicherheitsplatine gestört",
+          "Geen goede verbinding met de uitbreidingsprint": "Kommunikation mit der Erweiterungsplatine gestört",
+          "Een extern signaal houdt de ketel vergrendeld": "Ein externes Signal hält den Heizkessel verriegelt",
+          "Test van de warmteterugwinning is mislukt": "Test der Wärmerückgewinnung fehlgeschlagen",
+          "Geen actieve vergrendeling": "Keine aktive Verriegelung"
+        }
+      },
+      "three_way_valve": {
+        "name": "Dreiwegeventil",
+        "state": {
+          "ch": "Heizung",
+          "dhw": "Warmwasser"
+        }
+      },
+      "three_way_valve_description": {
+        "name": "Stellung des Dreiwegeventils",
+        "state": {
+          "Klep staat op centrale verwarming": "Ventil steht auf Heizbetrieb",
+          "Klep staat op tapwater": "Ventil steht auf Warmwasserbetrieb"
+        }
+      },
+      "parameter_level": {
+        "name": "Parameterebene"
+      },
+      "p17": {
+        "name": "P17 · Maximale Gebläsedrehzahl bei Heizbetrieb"
+      },
+      "p18": {
+        "name": "P18 · Maximale Gebläsedrehzahl bei Warmwasserbetrieb"
+      },
+      "p19": {
+        "name": "P19 · Minimale Gebläsedrehzahl"
+      },
+      "p20": {
+        "name": "P20 · Korrektur der Mindestdrehzahl"
+      },
+      "p21": {
+        "name": "P21 · Gebläsedrehzahl beim Start"
+      },
+      "p22": {
+        "name": "P22 · Mindestwasserdruck"
+      },
+      "p30": {
+        "name": "P30 · Frostschutztemperatur"
+      },
+      "p31": {
+        "name": "P31 · Legionellenschutz",
+        "state": {
+          "Uit": "Aus",
+          "Aan": "Ein",
+          "Volgens thermostaat": "Thermostatgesteuert"
+        }
+      },
+      "p34": {
+        "name": "P34 · Ruhestellung des Dreiwegeventils",
+        "state": {
+          "Cv": "Heizung",
+          "Tapwater": "Warmwasser"
+        }
+      },
+      "p35": {
+        "name": "P35 · Kesselbauart",
+        "state": {
+          "Combi": "Kombigerät",
+          "Solo": "Heizgerät",
+          "Comfortzuil": "Integrierter Speicher"
+        }
+      },
+      "p36": {
+        "name": "P36 · Funktion des Sperreingangs",
+        "state": {
+          "Cv-vrijgave": "Heizfreigabe",
+          "Blokkering zonder vorstbeveiliging": "Sperre ohne Frostschutz",
+          "Blokkering met vorstbeveiliging": "Sperre mit Frostschutz",
+          "Vergrendeling met vorstbeveiliging": "Verriegelung mit Frostschutz"
+        }
+      },
+      "p37": {
+        "name": "P37 · Funktion des Freigabeeingangs",
+        "state": {
+          "Tapwatervrijgave": "Warmwasserfreigabe",
+          "Brandervrijgave": "Brennerfreigabe"
+        }
+      },
+      "p38": {
+        "name": "P38 · Wartezeit auf Freigabe"
+      },
+      "p39": {
+        "name": "P39 · Schaltzeit des externen Ventils"
+      },
+      "p41": {
+        "name": "P41 · Gasdruckwächter angeschlossen",
+        "state": {
+          "Nee": "Nein",
+          "Ja": "Ja"
+        }
+      },
+      "p42": {
+        "name": "P42 · Wärmerückgewinnung angeschlossen",
+        "state": {
+          "Nee": "Nein",
+          "Ja": "Ja"
+        }
+      },
+      "p43": {
+        "name": "P43 · Phasen- und Neutralleitererkennung",
+        "state": {
+          "Uit": "Aus",
+          "Aan": "Ein"
+        }
+      },
+      "p44": {
+        "name": "P44 · Art der Wartungsmeldung",
+        "state": {
+          "Uit": "Aus",
+          "A/B/C": "A/B/C",
+          "Instelbaar": "Einstellbar"
+        }
+      },
+      "p45": {
+        "name": "P45 · Betriebsstunden bis zur Wartung"
+      },
+      "p46": {
+        "name": "P46 · Brennerstunden bis zur Wartung"
+      },
+      "p62": {
+        "name": "P62 · Warmwasserdurchfluss bei Mindestdrehzahl"
+      },
+      "p65": {
+        "name": "P65 · Anzahl der Entlüftungszyklen"
+      },
+      "p66": {
+        "name": "P66 · Grenzwert 1 für den Temperaturanstieg"
+      },
+      "p67": {
+        "name": "P67 · Grenzwert 2 für den Temperaturanstieg"
+      },
+      "p68": {
+        "name": "P68 · Grenzwert 3 für den Temperaturanstieg"
+      },
+      "p69": {
+        "name": "P69 · Maximale Differenz zwischen Vorlauf und Rücklauf"
+      },
+      "p70": {
+        "name": "P70 · Temperaturschwelle für die Modulation"
+      },
+      "p71": {
+        "name": "P71 · Solltemperaturdifferenz der Heizkreispumpe"
+      },
+      "p72": {
+        "name": "P72 · Startdrehzahl der Heizkreispumpe"
+      },
+      "p77": {
+        "name": "P77 · Absolute Gebläsedrehzahlgrenze bei Heizbetrieb"
+      },
+      "p78": {
+        "name": "P78 · Absolute Gebläsedrehzahlgrenze bei Warmwasserbetrieb"
+      },
+      "p79": {
+        "name": "P79 · Solltemperaturdifferenz der Warmwasserpumpe"
+      },
+      "p80": {
+        "name": "P80 · Minimale Warmwasserpumpendrehzahl"
+      },
+      "p81": {
+        "name": "P81 · Maximale Warmwasserpumpendrehzahl"
+      },
+      "p82": {
+        "name": "P82 · Startdrehzahl der Warmwasserpumpe"
+      },
+      "p83": {
+        "name": "P83 · Aufwärmintervall der Heizung"
+      },
+      "p84": {
+        "name": "P84 · Warmhalteintervall"
+      },
+      "p85": {
+        "name": "P85 · Schaltdifferenz der Warmhaltefunktion"
+      },
+      "p86": {
+        "name": "P86 · Korrektur der Warmhaltetemperatur"
+      },
+      "p87": {
+        "name": "P87 · Anhebung der Warmwasser-Einschaltschwelle"
+      },
+      "p88": {
+        "name": "P88 · Schaltdifferenz für Warmwasser"
+      },
+      "p89": {
+        "name": "P89 · Warmwassertemperaturkorrektur"
+      },
+      "p90": {
+        "name": "P90 · Korrektur des Plattenwärmetauschers"
+      },
+      "p91": {
+        "name": "P91 · Vorlauf-Rücklauf-Verhältnis bei 20 % Warmwasserpumpendrehzahl"
+      },
+      "p92": {
+        "name": "P92 · Vorlauf-Rücklauf-Verhältnis bei 100 % Warmwasserpumpendrehzahl"
+      },
+      "p93": {
+        "name": "P93 · Verzögerung der Warmwasserpumpe"
+      },
+      "p95": {
+        "name": "P95 · Regelfaktor für Warmwasser"
+      },
+      "p96": {
+        "name": "P96 · Mindestdurchfluss für die Zapferkennung"
+      },
+      "p97": {
+        "name": "P97 · Typ des Warmwassersensors",
+        "state": {
+          "Debietsensor": "Durchflusssensor",
+          "Doorstroomschakelaar": "Durchflussschalter"
+        }
+      },
+      "p98": {
+        "name": "P98 · Zeitsteuerung der Zapferkennung"
+      },
+      "p99": {
+        "name": "P99 · Stabilisierungszeit für Warmwasser"
+      },
+      "p100": {
+        "name": "P100 · Warmwassertemperaturanstieg"
+      },
+      "p101": {
+        "name": "P101 · Ausschaltschwelle der Warmwasser-Boostfunktion"
+      },
+      "p102": {
+        "name": "P102 · Warmwasserregler beim Start"
+      },
+      "p103": {
+        "name": "P103 · Vorsteuerung der Warmwasserregelung"
+      },
+      "p104": {
+        "name": "P104 · Warmwasserregelung bei Durchflussänderungen"
+      },
+      "p105": {
+        "name": "P105 · Temperaturkorrektur des Warmwasserspeichers"
+      },
+      "p106": {
+        "name": "P106 · Einschaltschwelle der Speicherladepumpe"
+      },
+      "p107": {
+        "name": "P107 · Nachlauf der Speicherladepumpe"
+      }
+    },
+    "binary_sensor": {
+      "burner": {
+        "name": "Brenner aktiv"
+      },
+      "flame_detected": {
+        "name": "Flamme erkannt"
+      },
+      "ch_demand": {
+        "name": "Heizanforderung"
+      },
+      "dhw_demand": {
+        "name": "Warmwasseranforderung"
+      }
+    },
+    "number": {
+      "p1": {
+        "name": "Maximale Vorlauftemperatur der Heizung"
+      },
+      "p2": {
+        "name": "Warmwassertemperatur"
+      },
+      "p7": {
+        "name": "P7 · Nachlauf der Heizkreispumpe"
+      },
+      "p23": {
+        "name": "P23 · Maximale Anlagenvorlauftemperatur"
+      },
+      "p25": {
+        "name": "P25 · Außentemperatur am Fußpunkt der Heizkurve"
+      },
+      "p26": {
+        "name": "P26 · Vorlauftemperatur am Fußpunkt der Heizkurve"
+      },
+      "p27": {
+        "name": "P27 · Minimale Außentemperatur der Heizkurve"
+      },
+      "p28": {
+        "name": "P28 · Minimale Heizkreispumpendrehzahl"
+      },
+      "p29": {
+        "name": "P29 · Maximale Heizkreispumpendrehzahl"
+      },
+      "p32": {
+        "name": "P32 · Anhebung des Speichersollwerts"
+      },
+      "p33": {
+        "name": "P33 · Einschaltdifferenz des Warmwasserspeichers"
+      },
+      "p73": {
+        "name": "P73 · Schaltdifferenz der Heizung"
+      },
+      "p74": {
+        "name": "P74 · Stabilisierungszeit der Heizung"
+      },
+      "p75": {
+        "name": "P75 · Minimale Wiedereinschaltzeit"
+      },
+      "p76": {
+        "name": "P76 · Maximale Wiedereinschaltzeit"
+      },
+      "p94": {
+        "name": "P94 · Nachlauf der Warmwasserpumpe"
+      }
+    },
+    "select": {
+      "p3": {
+        "name": "P3 · Heizung und Warmwasser",
+        "state": {
+          "Beide uit": "Beides aus",
+          "Beide aan": "Beides ein",
+          "Alleen cv": "Nur Heizung",
+          "Alleen tapwater": "Nur Warmwasser"
+        }
+      },
+      "p4": {
+        "name": "P4 · Warmwasserkomfort",
+        "state": {
+          "Comfort": "Komfort",
+          "Eco": "Eco",
+          "Volgens thermostaat": "Thermostatgesteuert"
+        }
+      },
+      "p5": {
+        "name": "P5 · Vorwegnahme für Ein/Aus-Thermostat",
+        "state": {
+          "Uit": "Aus",
+          "Aan": "Ein"
+        }
+      },
+      "p6": {
+        "name": "P6 · Anzeigemodus des Heizkessels",
+        "state": {
+          "Eenvoudig": "Einfach",
+          "Uitgebreid": "Detailliert",
+          "Automatisch": "Automatisch",
+          "Automatisch met toetsvergrendeling": "Automatisch mit Tastensperre"
+        }
+      },
+      "p8": {
+        "name": "P8 · Displayhelligkeit des Heizkessels",
+        "state": {
+          "Gedimd": "Gedimmt",
+          "Helder": "Hell"
+        }
+      },
+      "p40": {
+        "name": "P40 · Funktion des Melderelais",
+        "state": {
+          "Bedrijf": "Betrieb",
+          "Storing": "Störung"
+        }
+      }
+    }
+  },
+  "selector": {
+    "parameter_level": {
+      "options": {
+        "Gebruiker": "Benutzer",
+        "Installateur": "Installateur",
+        "Specialist": "Spezialist"
+      }
+    }
+  }
+}

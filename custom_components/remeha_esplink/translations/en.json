@@ -29,5 +29,573 @@
         }
       }
     }
+  },
+  "entity": {
+    "sensor": {
+      "flow_temperature": {
+        "name": "Flow temperature"
+      },
+      "return_temperature": {
+        "name": "Return temperature"
+      },
+      "dhw_inlet_temperature": {
+        "name": "Cold water inlet temperature"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor temperature"
+      },
+      "cylinder_temperature": {
+        "name": "Hot water cylinder temperature"
+      },
+      "boiler_temperature": {
+        "name": "Boiler temperature"
+      },
+      "room_temperature": {
+        "name": "Room temperature"
+      },
+      "ch_setpoint": {
+        "name": "Heating setpoint"
+      },
+      "dhw_setpoint": {
+        "name": "Hot water setpoint"
+      },
+      "room_setpoint": {
+        "name": "Room setpoint"
+      },
+      "internal_setpoint": {
+        "name": "Internal setpoint"
+      },
+      "control_temperature": {
+        "name": "Boiler control temperature"
+      },
+      "solar_temperature": {
+        "name": "Solar collector temperature"
+      },
+      "temperature_difference": {
+        "name": "Flow-to-return temperature difference"
+      },
+      "pressure": {
+        "name": "Water pressure"
+      },
+      "pump_speed": {
+        "name": "Pump speed"
+      },
+      "fan_speed": {
+        "name": "Fan speed"
+      },
+      "fan_setpoint": {
+        "name": "Fan target speed"
+      },
+      "burner_power": {
+        "name": "Burner output"
+      },
+      "available_power": {
+        "name": "Available output"
+      },
+      "ionisation_current": {
+        "name": "Ionisation current"
+      },
+      "dhw_flow_rate": {
+        "name": "Hot water flow rate"
+      },
+      "status_code": {
+        "name": "Operating status code"
+      },
+      "status_code_description": {
+        "name": "Operating status",
+        "state": {
+          "Ketel staat stand-by": "Boiler is on standby",
+          "Ketel bereidt een start voor": "Boiler is preparing to start",
+          "Brander start op": "Burner is starting",
+          "Brander verwarmt de cv": "Burner is heating the central heating circuit",
+          "Brander verwarmt het tapwater": "Burner is heating domestic hot water",
+          "Brander schakelt uit": "Burner is shutting down",
+          "Warmtevraag is voorbij": "Heat demand has ended",
+          "Brander pauzeert door de regeling": "Controller has paused the burner",
+          "Ketel is tijdelijk geblokkeerd": "Boiler is temporarily blocked",
+          "Ketel draait het ontluchtingsprogramma": "Boiler is running the air purge programme"
+        }
+      },
+      "substatus_code": {
+        "name": "Operating phase code"
+      },
+      "substatus_code_description": {
+        "name": "Operating phase",
+        "state": {
+          "Ketel staat stand-by": "Boiler is on standby",
+          "Ketel wacht om snel achter elkaar starten te voorkomen": "Boiler is waiting to avoid frequent starts",
+          "Driewegklep wisselt van stand": "Three-way valve is changing position",
+          "Circulatiepomp start": "Circulation pump is starting",
+          "Ketel wacht op de juiste temperaturen om te ontsteken": "Boiler is waiting for the temperatures required for ignition",
+          "Ketel opent een externe klep": "Boiler is opening an external valve",
+          "Ventilator gaat sneller draaien": "Fan speed is increasing",
+          "Ventilator spoelt vóór de ontsteking": "Fan is purging before ignition",
+          "Ketel wacht op toestemming om te starten": "Boiler is waiting for permission to start",
+          "Ketel schakelt de brander in": "Boiler is switching on the burner",
+          "Brander bereidt ontsteking voor": "Burner is preparing for ignition",
+          "Brander ontsteekt": "Burner is igniting",
+          "Ketel controleert of er een vlam is": "Boiler is checking for a flame",
+          "Ventilator spoelt tussen ontstekingspogingen": "Fan is purging between ignition attempts",
+          "Ketel regelt de watertemperatuur": "Boiler is regulating water temperature",
+          "Ketel begrenst de verwarming vanwege het temperatuurverschil tussen aanvoer en retour": "Boiler is limiting output because of the flow-to-return temperature difference",
+          "Ketel stuurt het brandervermogen bij": "Boiler is adjusting burner output",
+          "Water warmt snel op. Ketel verlaagt het vermogen": "Water is heating quickly. The boiler is reducing output",
+          "Water warmt snel op. Ketel draait op laag vermogen": "Water is heating quickly. The boiler is running at low output",
+          "Water warmt te snel op. Ketel blokkeert tijdelijk": "Water is heating too quickly. The boiler is temporarily blocked",
+          "Ketel verhoogt het vermogen om de vlam stabiel te houden": "Boiler is increasing output to stabilise the flame",
+          "Ketel wacht tot de temperatuur stabiel is": "Boiler is waiting for the temperature to stabilise",
+          "Ketel start vanuit koude toestand": "Boiler is starting from cold",
+          "Brander is uit": "Burner is off",
+          "Ventilator draait nog even door": "Fan is running on after shutdown",
+          "Ketel sluit een externe klep": "Boiler is closing an external valve",
+          "Ketel bewaakt de rookgasrecirculatie": "Boiler is monitoring flue gas recirculation",
+          "Ventilator stopt": "Fan is stopping",
+          "Circulatiepomp draait nog even door": "Circulation pump is running on",
+          "Circulatiepomp is uit": "Circulation pump is off",
+          "Wachttijd voor een volgende branderstart gaat in": "Delay before the next burner start is beginning",
+          "Ketel meldt een fout in de instellingen": "Boiler reports a settings error",
+          "Aanvoerwater is heter dan de grenswaarde": "Flow water is above its temperature limit",
+          "Aanvoerwater warmt te snel op": "Flow water is heating too quickly",
+          "Aanvoer en retour verschillen te veel in temperatuur": "Flow and return temperatures differ too much",
+          "Ketel wacht op een extern vrijgavesignaal": "Boiler is waiting for an external enable signal",
+          "Fase en nul van de voeding zijn verwisseld": "Supply live and neutral are reversed",
+          "Een extern signaal blokkeert de ketel": "An external signal is blocking the boiler",
+          "Externe blokkering of vorstbeveiliging is actief": "An external block or frost protection is active",
+          "Geen goede verbinding met de uitbreidingsprint": "Communication with the expansion board has failed",
+          "Cv-waterdruk is te laag": "Heating water pressure is too low",
+          "Gasdruk is te laag": "Gas pressure is too low",
+          "Veiligheidsprint wordt niet herkend of is verkeerd ingesteld": "Safety board is unrecognised or misconfigured",
+          "Fout in de standaardinstellingen van de ketel": "Error in the default boiler settings",
+          "Geheugenmodule wordt niet herkend of is verkeerd ingesteld": "Memory module is unrecognised or misconfigured",
+          "Ketel herkent de toestelinstellingen niet": "Boiler does not recognise the appliance settings",
+          "Ketel initialiseert de instellingen": "Boiler is initialising its settings",
+          "Geen goede verbinding met de veiligheidsprint": "Communication with the safety board has failed",
+          "Brander is tijdens bedrijf zijn vlam kwijtgeraakt": "Burner lost its flame during operation",
+          "Veiligheidsprint meldt een interne fout": "Safety board reports an internal error",
+          "Geen actieve blokkering": "No active block",
+          "Ketel wacht tot de brander weer mag starten": "Boiler is waiting until the burner can restart"
+        }
+      },
+      "blocking_code": {
+        "name": "Blocking code"
+      },
+      "blocking_code_description": {
+        "name": "Temporary block",
+        "state": {
+          "Ketel meldt een fout in de instellingen": "Boiler reports a settings error",
+          "Aanvoerwater is heter dan de grenswaarde": "Flow water is above its temperature limit",
+          "Aanvoerwater warmt te snel op": "Flow water is heating too quickly",
+          "Aanvoer en retour verschillen te veel in temperatuur": "Flow and return temperatures differ too much",
+          "Ketel wacht op een extern vrijgavesignaal": "Boiler is waiting for an external enable signal",
+          "Fase en nul van de voeding zijn verwisseld": "Supply live and neutral are reversed",
+          "Een extern signaal blokkeert de ketel": "An external signal is blocking the boiler",
+          "Externe blokkering of vorstbeveiliging is actief": "An external block or frost protection is active",
+          "Geen goede verbinding met de uitbreidingsprint": "Communication with the expansion board has failed",
+          "Cv-waterdruk is te laag": "Heating water pressure is too low",
+          "Gasdruk is te laag": "Gas pressure is too low",
+          "Veiligheidsprint wordt niet herkend of is verkeerd ingesteld": "Safety board is unrecognised or misconfigured",
+          "Fout in de standaardinstellingen van de ketel": "Error in the default boiler settings",
+          "Geheugenmodule wordt niet herkend of is verkeerd ingesteld": "Memory module is unrecognised or misconfigured",
+          "Ketel herkent de toestelinstellingen niet": "Boiler does not recognise the appliance settings",
+          "Ketel initialiseert de instellingen": "Boiler is initialising its settings",
+          "Geen goede verbinding met de veiligheidsprint": "Communication with the safety board has failed",
+          "Brander is tijdens bedrijf zijn vlam kwijtgeraakt": "Burner lost its flame during operation",
+          "Veiligheidsprint meldt een interne fout": "Safety board reports an internal error",
+          "Geen actieve blokkering": "No active block"
+        }
+      },
+      "lockout_code": {
+        "name": "Lockout code"
+      },
+      "lockout_code_description": {
+        "name": "Lockout",
+        "state": {
+          "Geheugenmodule voor instellingen ontbreekt": "Settings memory module is missing",
+          "Ketel meldt ongeldige veiligheidsinstellingen": "Boiler reports invalid safety settings",
+          "Kortsluiting in de aanvoersensor": "Flow sensor is short-circuited",
+          "Verbinding met de aanvoersensor is onderbroken": "Flow sensor circuit is open",
+          "Warmtewisselaar is te koud": "Heat exchanger is too cold",
+          "Warmtewisselaar is te heet": "Heat exchanger is too hot",
+          "Kortsluiting in de retoursensor": "Return sensor is short-circuited",
+          "Verbinding met de retoursensor is onderbroken": "Return sensor circuit is open",
+          "Retourwater is te koud": "Return water is too cold",
+          "Retourwater is te heet": "Return water is too hot",
+          "Aanvoer en retour verschillen te veel in temperatuur": "Flow and return temperatures differ too much",
+          "Beveiliging is ingegrepen omdat de warmtewisselaar te heet is": "Safety cut-out tripped because the heat exchanger is too hot",
+          "Brander kon vijf keer achter elkaar niet starten": "Burner failed to start five times in a row",
+          "Ketel meet ten onrechte een vlamsignaal": "Boiler detected an unexpected flame signal",
+          "Veiligheidsprint meldt een fout bij de gasklep": "Safety board reports a gas valve fault",
+          "Ventilator meldt een storing": "Fan reports a fault",
+          "Ketel detecteert verwisselde aanvoer en retour": "Boiler detected reversed flow and return",
+          "Brander is vijf keer zijn vlam kwijtgeraakt": "Burner lost its flame five times",
+          "Geen goede verbinding met de veiligheidsprint": "Communication with the safety board has failed",
+          "Geen goede verbinding met de uitbreidingsprint": "Communication with the expansion board has failed",
+          "Een extern signaal houdt de ketel vergrendeld": "An external signal is keeping the boiler locked out",
+          "Test van de warmteterugwinning is mislukt": "Heat recovery test failed",
+          "Geen actieve vergrendeling": "No active lockout"
+        }
+      },
+      "three_way_valve": {
+        "name": "Three-way valve",
+        "state": {
+          "ch": "Heating",
+          "dhw": "Hot water"
+        }
+      },
+      "three_way_valve_description": {
+        "name": "Three-way valve position",
+        "state": {
+          "Klep staat op centrale verwarming": "Valve is set to central heating",
+          "Klep staat op tapwater": "Valve is set to hot water"
+        }
+      },
+      "parameter_level": {
+        "name": "Parameter level"
+      },
+      "p17": {
+        "name": "P17 · Maximum heating fan speed"
+      },
+      "p18": {
+        "name": "P18 · Maximum hot water fan speed"
+      },
+      "p19": {
+        "name": "P19 · Minimum fan speed"
+      },
+      "p20": {
+        "name": "P20 · Minimum fan speed offset"
+      },
+      "p21": {
+        "name": "P21 · Fan speed at ignition"
+      },
+      "p22": {
+        "name": "P22 · Minimum water pressure"
+      },
+      "p30": {
+        "name": "P30 · Frost protection temperature"
+      },
+      "p31": {
+        "name": "P31 · Legionella protection",
+        "state": {
+          "Uit": "Off",
+          "Aan": "On",
+          "Volgens thermostaat": "Thermostat controlled"
+        }
+      },
+      "p34": {
+        "name": "P34 · Three-way valve idle position",
+        "state": {
+          "Cv": "Heating",
+          "Tapwater": "Hot water"
+        }
+      },
+      "p35": {
+        "name": "P35 · Boiler type",
+        "state": {
+          "Combi": "Combi",
+          "Solo": "Heating boiler",
+          "Comfortzuil": "Integrated cylinder"
+        }
+      },
+      "p36": {
+        "name": "P36 · Blocking input function",
+        "state": {
+          "Cv-vrijgave": "Heating enable",
+          "Blokkering zonder vorstbeveiliging": "Block without frost protection",
+          "Blokkering met vorstbeveiliging": "Block with frost protection",
+          "Vergrendeling met vorstbeveiliging": "Lockout with frost protection"
+        }
+      },
+      "p37": {
+        "name": "P37 · Release input function",
+        "state": {
+          "Tapwatervrijgave": "Hot water enable",
+          "Brandervrijgave": "Burner enable"
+        }
+      },
+      "p38": {
+        "name": "P38 · Release waiting time"
+      },
+      "p39": {
+        "name": "P39 · External valve switching time"
+      },
+      "p41": {
+        "name": "P41 · Gas pressure switch connected",
+        "state": {
+          "Nee": "No",
+          "Ja": "Yes"
+        }
+      },
+      "p42": {
+        "name": "P42 · Heat recovery connected",
+        "state": {
+          "Nee": "No",
+          "Ja": "Yes"
+        }
+      },
+      "p43": {
+        "name": "P43 · Live and neutral detection",
+        "state": {
+          "Uit": "Off",
+          "Aan": "On"
+        }
+      },
+      "p44": {
+        "name": "P44 · Service reminder type",
+        "state": {
+          "Uit": "Off",
+          "A/B/C": "A/B/C",
+          "Instelbaar": "Configurable"
+        }
+      },
+      "p45": {
+        "name": "P45 · Operating hours until service"
+      },
+      "p46": {
+        "name": "P46 · Burner hours until service"
+      },
+      "p62": {
+        "name": "P62 · Hot water flow at minimum fan speed"
+      },
+      "p65": {
+        "name": "P65 · Number of air purge cycles"
+      },
+      "p66": {
+        "name": "P66 · Temperature rise limit 1"
+      },
+      "p67": {
+        "name": "P67 · Temperature rise limit 2"
+      },
+      "p68": {
+        "name": "P68 · Temperature rise limit 3"
+      },
+      "p69": {
+        "name": "P69 · Maximum flow-to-return temperature difference"
+      },
+      "p70": {
+        "name": "P70 · Temperature threshold for modulation"
+      },
+      "p71": {
+        "name": "P71 · Heating pump target temperature difference"
+      },
+      "p72": {
+        "name": "P72 · Heating pump start speed"
+      },
+      "p77": {
+        "name": "P77 · Absolute heating fan speed limit"
+      },
+      "p78": {
+        "name": "P78 · Absolute hot water fan speed limit"
+      },
+      "p79": {
+        "name": "P79 · Hot water pump target temperature difference"
+      },
+      "p80": {
+        "name": "P80 · Minimum hot water pump speed"
+      },
+      "p81": {
+        "name": "P81 · Maximum hot water pump speed"
+      },
+      "p82": {
+        "name": "P82 · Hot water pump start speed"
+      },
+      "p83": {
+        "name": "P83 · Heating warm-up interval"
+      },
+      "p84": {
+        "name": "P84 · Keep-warm interval"
+      },
+      "p85": {
+        "name": "P85 · Keep-warm switching differential"
+      },
+      "p86": {
+        "name": "P86 · Keep-warm temperature offset"
+      },
+      "p87": {
+        "name": "P87 · Hot water switch-on point increase"
+      },
+      "p88": {
+        "name": "P88 · Hot water switching differential"
+      },
+      "p89": {
+        "name": "P89 · Hot water temperature offset"
+      },
+      "p90": {
+        "name": "P90 · Plate heat exchanger offset"
+      },
+      "p91": {
+        "name": "P91 · Flow-to-return ratio at 20% hot water pump speed"
+      },
+      "p92": {
+        "name": "P92 · Flow-to-return ratio at 100% hot water pump speed"
+      },
+      "p93": {
+        "name": "P93 · Hot water pump delay"
+      },
+      "p95": {
+        "name": "P95 · Hot water control factor"
+      },
+      "p96": {
+        "name": "P96 · Minimum flow for draw-off detection"
+      },
+      "p97": {
+        "name": "P97 · Hot water sensor type",
+        "state": {
+          "Debietsensor": "Flow sensor",
+          "Doorstroomschakelaar": "Flow switch"
+        }
+      },
+      "p98": {
+        "name": "P98 · Draw-off detection timing"
+      },
+      "p99": {
+        "name": "P99 · Hot water stabilisation time"
+      },
+      "p100": {
+        "name": "P100 · Hot water temperature rise"
+      },
+      "p101": {
+        "name": "P101 · Hot water boost cut-off threshold"
+      },
+      "p102": {
+        "name": "P102 · Hot water controller at start"
+      },
+      "p103": {
+        "name": "P103 · Hot water feedforward control"
+      },
+      "p104": {
+        "name": "P104 · Hot water control on flow changes"
+      },
+      "p105": {
+        "name": "P105 · Cylinder temperature offset"
+      },
+      "p106": {
+        "name": "P106 · Cylinder pump switch-on threshold"
+      },
+      "p107": {
+        "name": "P107 · Cylinder pump overrun"
+      }
+    },
+    "binary_sensor": {
+      "burner": {
+        "name": "Burner active"
+      },
+      "flame_detected": {
+        "name": "Flame detected"
+      },
+      "ch_demand": {
+        "name": "Heating demand"
+      },
+      "dhw_demand": {
+        "name": "Hot water demand"
+      }
+    },
+    "number": {
+      "p1": {
+        "name": "Maximum central heating flow temperature"
+      },
+      "p2": {
+        "name": "Domestic hot water temperature"
+      },
+      "p7": {
+        "name": "P7 · Heating pump overrun"
+      },
+      "p23": {
+        "name": "P23 · Maximum system flow temperature"
+      },
+      "p25": {
+        "name": "P25 · Outdoor temperature at heating curve base point"
+      },
+      "p26": {
+        "name": "P26 · Flow temperature at heating curve base point"
+      },
+      "p27": {
+        "name": "P27 · Minimum outdoor temperature for heating curve"
+      },
+      "p28": {
+        "name": "P28 · Minimum heating pump speed"
+      },
+      "p29": {
+        "name": "P29 · Maximum heating pump speed"
+      },
+      "p32": {
+        "name": "P32 · Cylinder temperature setpoint increase"
+      },
+      "p33": {
+        "name": "P33 · Cylinder switch-on differential"
+      },
+      "p73": {
+        "name": "P73 · Central heating switching differential"
+      },
+      "p74": {
+        "name": "P74 · Central heating stabilisation time"
+      },
+      "p75": {
+        "name": "P75 · Minimum restart delay"
+      },
+      "p76": {
+        "name": "P76 · Maximum restart delay"
+      },
+      "p94": {
+        "name": "P94 · Hot water pump overrun"
+      }
+    },
+    "select": {
+      "p3": {
+        "name": "P3 · Heating and hot water",
+        "state": {
+          "Beide uit": "Both off",
+          "Beide aan": "Both on",
+          "Alleen cv": "Heating only",
+          "Alleen tapwater": "Hot water only"
+        }
+      },
+      "p4": {
+        "name": "P4 · Hot water comfort",
+        "state": {
+          "Comfort": "Comfort",
+          "Eco": "Eco",
+          "Volgens thermostaat": "Thermostat controlled"
+        }
+      },
+      "p5": {
+        "name": "P5 · On/off thermostat anticipation",
+        "state": {
+          "Uit": "Off",
+          "Aan": "On"
+        }
+      },
+      "p6": {
+        "name": "P6 · Boiler display mode",
+        "state": {
+          "Eenvoudig": "Simple",
+          "Uitgebreid": "Detailed",
+          "Automatisch": "Automatic",
+          "Automatisch met toetsvergrendeling": "Automatic with keypad lock"
+        }
+      },
+      "p8": {
+        "name": "P8 · Boiler display brightness",
+        "state": {
+          "Gedimd": "Dimmed",
+          "Helder": "Bright"
+        }
+      },
+      "p40": {
+        "name": "P40 · Signalling relay function",
+        "state": {
+          "Bedrijf": "Operating",
+          "Storing": "Fault"
+        }
+      }
+    }
+  },
+  "selector": {
+    "parameter_level": {
+      "options": {
+        "Gebruiker": "User",
+        "Installateur": "Installer",
+        "Specialist": "Specialist"
+      }
+    }
   }
 }

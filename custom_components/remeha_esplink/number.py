@@ -25,7 +25,7 @@ class BoilerNumber(BoilerParameter, NumberEntity):
     def __init__(self, entry, key):
         super().__init__(entry, key)
         self._attr_native_unit_of_measurement = self.parameter.unit
-        if self.parameter.unit == "°C":
+        if self.parameter.unit == "°C" and key in {"P1", "P2", "P23", "P25", "P26", "P27"}:
             self._attr_device_class = NumberDeviceClass.TEMPERATURE
         low, high = self.parameter.limits
         self._attr_native_min_value = self.parameter.display(low)
