@@ -21,7 +21,7 @@ async def async_register_dashboard(hass: HomeAssistant) -> None:
         [StaticPathConfig(URL_BASE, str(assets), False)]
     )
     websocket_api.async_register_command(hass, websocket_dashboard_entities)
-    add_extra_js_url(hass, f"{URL_BASE}/strategy.js?v=0.6.0")
+    add_extra_js_url(hass, f"{URL_BASE}/strategy.js?v=1.0.1")
 
 
 @websocket_api.websocket_command(

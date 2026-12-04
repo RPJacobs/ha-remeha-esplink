@@ -11,6 +11,41 @@ FIRST_BLOCK = 0x14
 SECOND_BLOCK = FIRST_BLOCK + BLOCKS_PER_PAGE
 
 
+class NumberWriteBuffer:
+    """Apply the last value for one number after the controls have been idle."""
+
+    def __init__(self, write, create_task, delay=2.0):
+        self._write = write
+        self._create_task = create_task
+        self._delay = delay
+        self._lock = asyncio.Lock()
+        self._pending = None
+
+    async def set_value(self, value):
+        self._value = value
+        self._deadline = asyncio.get_running_loop().time() + self._delay
+        if self._pending is None:
+            self._pending = self._create_task(self._flush())
+        # All callers in this burst receive the result of the same transaction.
+        await asyncio.shield(self._pending)
+
+    async def _flush(self):
+        async with self._lock:
+            loop = asyncio.get_running_loop()
+            while (remaining := self._deadline - loop.time()) > 0:
+                await asyncio.sleep(remaining)
+            value = self._value
+            self._pending = None
+            # New input now forms a second batch, after readback of this write.
+            await self._write(value)
+
+    def cancel_pending(self):
+        """Discard queued input on removal, allowing an active write to finish."""
+        if self._pending is not None:
+            self._pending.cancel()
+            self._pending = None
+
+
 class WriteError(ProtocolError):
     """A write failed, with rollback either proved or uncertain."""
 

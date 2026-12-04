@@ -70,7 +70,9 @@ class BoilerParameter(BoilerEntity):
         }
 
     async def async_set_parameter(self, raw):
-        if not self.available or not self.coordinator.control_enabled:
+        # The coordinator checks write permission under the shared serial lock.
+        # While another parameter is being written, its journal is temporarily set.
+        if not self.available:
             raise HomeAssistantError("Deze ketelparameter kan nu alleen worden uitgelezen")
         try:
             await self.coordinator.write_parameters({self._key: raw}, {self._key: self.raw_parameter})

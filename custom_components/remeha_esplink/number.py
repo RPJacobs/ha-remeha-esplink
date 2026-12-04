@@ -6,6 +6,7 @@ from homeassistant.helpers.entity import EntityCategory
 
 from .entity import BoilerParameter
 from .parameter_catalog import PARAMETERS
+from .parameters import NumberWriteBuffer
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -36,8 +37,13 @@ class BoilerNumber(BoilerParameter, NumberEntity):
     def native_value(self):
         return self.parameter.display(self.raw_parameter)
 
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        self._writes = NumberWriteBuffer(self.async_set_parameter, self.hass.async_create_task)
+        self.async_on_remove(self._writes.cancel_pending)
+
     async def async_set_native_value(self, value):
         raw = value / self.parameter.scale
         if not raw.is_integer():
             raise HomeAssistantError("Gebruik de stapgrootte van deze ketelparameter")
-        await self.async_set_parameter(int(raw))
+        await self._writes.set_value(int(raw))

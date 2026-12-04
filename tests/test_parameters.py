@@ -167,3 +167,92 @@ class ParameterTests(unittest.IsolatedAsyncioTestCase):
             result = await parameters.ParameterPort(host, port).command(0x10, 0x14)
         self.assertEqual(result, bytes(range(16)))
         self.assertEqual(requests[0][5:7], b"\x10\x14")
+
+
+class NumberWriteBufferTests(unittest.IsolatedAsyncioTestCase):
+    async def test_quiet_period_starts_again_after_the_last_click(self):
+        loop = asyncio.get_running_loop()
+        writes = []
+
+        async def write(value):
+            writes.append((value, loop.time()))
+
+        buffer = parameters.NumberWriteBuffer(write, asyncio.create_task, delay=0.1)
+        first = asyncio.create_task(buffer.set_value(3))
+        await asyncio.sleep(0.03)
+        second = asyncio.create_task(buffer.set_value(4))
+        await asyncio.sleep(0)
+        last_click = loop.time()
+        await buffer.set_value(3)
+        await asyncio.gather(first, second)
+        self.assertEqual([value for value, _ in writes], [3])
+        self.assertGreaterEqual(writes[0][1] - last_click, 0.1)
+
+    async def test_return_to_original_pump_setting_has_no_hardware_write(self):
+        boiler = SimulatedBoiler()
+        boiler.page[27:29] = bytes((2, 6))
+        boiler.page[-2:] = protocol.crc16(boiler.page[:-2])
+
+        async def write(raw):
+            await boiler.change({"P28": raw}, {"P28": 2}, catalog.INSTALLER)
+
+        buffer = parameters.NumberWriteBuffer(write, asyncio.create_task, delay=0.01)
+        await asyncio.gather(buffer.set_value(3), buffer.set_value(2))
+        self.assertFalse(boiler.written_bases)
+        self.assertFalse(boiler.history)
+
+    async def test_new_clicks_during_readback_wait_for_the_first_write(self):
+        started = asyncio.Event()
+        release = asyncio.Event()
+        writes = []
+
+        async def write(value):
+            writes.append(value)
+            if len(writes) == 1:
+                started.set()
+                await release.wait()
+
+        buffer = parameters.NumberWriteBuffer(write, asyncio.create_task, delay=0.01)
+        first = asyncio.create_task(buffer.set_value(3))
+        await started.wait()
+        second = asyncio.create_task(buffer.set_value(4))
+        last = asyncio.create_task(buffer.set_value(5))
+        await asyncio.sleep(0.02)
+        self.assertEqual(writes, [3])
+        release.set()
+        await asyncio.gather(first, second, last)
+        self.assertEqual(writes, [3, 5])
+
+    async def test_all_callers_see_failure_and_next_batch_can_retry(self):
+        async def write(value):
+            if value == 4:
+                raise parameters.WriteError("readback failed")
+
+        buffer = parameters.NumberWriteBuffer(write, asyncio.create_task, delay=0.01)
+        outcomes = await asyncio.gather(
+            buffer.set_value(3), buffer.set_value(4), return_exceptions=True
+        )
+        self.assertTrue(all(isinstance(error, parameters.WriteError) for error in outcomes))
+        await buffer.set_value(5)
+
+    async def test_removal_cancels_only_queued_input(self):
+        started = asyncio.Event()
+        release = asyncio.Event()
+        writes = []
+
+        async def write(value):
+            writes.append(value)
+            started.set()
+            await release.wait()
+
+        buffer = parameters.NumberWriteBuffer(write, asyncio.create_task, delay=0.01)
+        active = asyncio.create_task(buffer.set_value(3))
+        await started.wait()
+        queued = asyncio.create_task(buffer.set_value(4))
+        await asyncio.sleep(0)
+        buffer.cancel_pending()
+        with self.assertRaises(asyncio.CancelledError):
+            await queued
+        release.set()
+        await active
+        self.assertEqual(writes, [3])
