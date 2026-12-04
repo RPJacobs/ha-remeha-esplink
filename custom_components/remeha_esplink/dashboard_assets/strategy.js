@@ -1,6 +1,88 @@
 const strategyType = "remeha-esplink-ketel";
 const layoutUrl = new URL("./layout.json", import.meta.url);
 const translationsUrl = new URL("./labels.json", import.meta.url);
+const numberRow = "remeha-parameter-number";
+
+class ParameterNumberRow extends HTMLElement {
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: "open" });
+    root.innerHTML = `
+      <style>
+        :host { display: block; color: var(--primary-text-color); }
+        label { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+        .name { flex: 1; }
+        input { width: 5em; padding: 8px; border: 1px solid var(--divider-color);
+          border-radius: 6px; background: var(--card-background-color);
+          color: inherit; font: inherit; text-align: end; }
+        input::-webkit-inner-spin-button { opacity: 1; }
+        .unit { min-width: 2em; }
+        [role=alert] { color: var(--error-color); }
+      </style>
+      <label><span class="name"></span><input type="number"><span class="unit"></span></label>
+      <small role="alert"></small>`;
+    this.input = root.querySelector("input");
+    this.error = root.querySelector("[role=alert]");
+    this.revision = 0;
+    this.input.addEventListener("input", () => {
+      this.editing = true;
+      this.revision++;
+      this.error.textContent = "";
+    });
+    this.input.addEventListener("change", () => this.submit());
+    this.input.addEventListener("blur", () => {
+      if (!Number.isFinite(this.input.valueAsNumber) || !this.input.validity.valid) {
+        this.editing = false;
+        this.sync();
+      }
+    });
+  }
+
+  setConfig(config) {
+    this.config = config;
+    this.sync();
+  }
+
+  set hass(hass) {
+    this.home = hass;
+    this.sync();
+  }
+
+  sync() {
+    if (!this.config || !this.home) return;
+    const state = this.home.states[this.config.entity];
+    const attrs = state?.attributes ?? {};
+    const name = this.config.name ?? attrs.friendly_name ?? this.config.entity;
+    this.shadowRoot.querySelector(".name").textContent = name;
+    this.shadowRoot.querySelector(".unit").textContent = attrs.unit_of_measurement ?? "";
+    this.input.setAttribute("aria-label", name);
+    this.input.min = attrs.min ?? "";
+    this.input.max = attrs.max ?? "";
+    this.input.step = attrs.step ?? "any";
+    const available = !!state && Number.isFinite(parseFloat(state.state));
+    this.input.disabled = !available || (!this.editing && !!attrs.alleen_uitlezen);
+    if (!this.editing) this.input.value = available ? state.state : "";
+  }
+
+  async submit() {
+    const value = this.input.valueAsNumber;
+    if (!Number.isFinite(value) || !this.input.validity.valid || this.input.disabled) return;
+    const revision = this.revision;
+    try {
+      // Returning to the reported value must also supersede a pending write.
+      await this.home.callService("number", "set_value", { entity_id: this.config.entity, value });
+    } catch (error) {
+      if (revision === this.revision) this.error.textContent = error.message ?? String(error);
+    } finally {
+      if (revision === this.revision) {
+        this.editing = false;
+        this.sync();
+      }
+    }
+  }
+}
+
+if (!customElements.get(numberRow)) customElements.define(numberRow, ParameterNumberRow);
 
 export function localizeLayout(value, language, translation) {
   if (Array.isArray(value)) return value.map((item) => localizeLayout(item, language, translation));
@@ -53,6 +135,9 @@ export function bindEntities(value, entities) {
         return undefined;
       }
       result[key] = resolved;
+    }
+    if (!value.type && /^@P\d+$/.test(value.entity) && result.entity?.startsWith("number.")) {
+      result.type = `custom:${numberRow}`;
     }
     return result;
   }
