@@ -1,6 +1,6 @@
 # Remeha ESP-Link für Home Assistant
 
-[Nederlands](README.md) · [English](README.en.md)
+[Nederlands](README.nl.md) · [English](README.md)
 
 Diese Integration liest einen Remeha Calenta 40L über die serielle TCP-Brücke ESP-Link direkt in Home Assistant aus. Die Integration und das mitgelieferte Dashboard unterstützen Niederländisch, Englisch und Deutsch.
 
