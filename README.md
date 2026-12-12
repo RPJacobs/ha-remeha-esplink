@@ -1,53 +1,53 @@
-# Remeha ESP-Link voor Home Assistant
+# Remeha ESP-Link for Home Assistant
 
-[English](README.en.md) · [Deutsch](README.de.md)
+**English** · [Nederlands](README.nl.md) · [Deutsch](README.de.md)
 
-Een lokale HACS-integratie voor de Remeha Calenta 40L. Home Assistant leest de ketel rechtstreeks uit via de seriële TCP-brug van ESP-Link. De integratie bevat een optioneel dashboard en ondersteunt Nederlands, Engels en Duits.
+Monitor a Remeha Calenta 40L locally through the ESP-Link serial-to-TCP bridge. This HACS integration includes an optional dashboard and supports English, Dutch and German.
 
-## Installeren
+## Installation
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg?owner=RPJacobs&repository=ha-remeha-esplink&category=integration)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RPJacobs&repository=ha-remeha-esplink&category=integration)
 
-1. Open **Remeha ESP-Link** via de knop. Je kunt dit project ook handmatig als **aangepaste repository** aan HACS toevoegen met categorie **Integratie**.
-2. Download **Remeha ESP-Link** en herstart Home Assistant.
-3. Kies **Instellingen → Apparaten & diensten → Integratie toevoegen → Remeha ESP-Link**.
-4. Vul het IP-adres of de hostnaam in van je ESP-Link-module. De standaardpoort is **23**. De geteste seriële instelling is **9600 baud**.
+1. Open **Remeha ESP-Link** using the button above, or add this repository to HACS as a custom repository in the **Integration** category.
+2. Download **Remeha ESP-Link** and restart Home Assistant.
+3. Go to **Settings → Devices & services → Add integration → Remeha ESP-Link**.
+4. Enter the ESP-Link IP address or hostname. The default TCP port is **23**. The tested serial speed is **9600 baud**.
 
-De integratie verzamelt onder meer aanvoer, retour, druk, pomp, ventilator, branderactiviteit, warmtevraag, boilervattemperatuur, setpoints en diagnosecodes. Een ontbrekende temperatuursensor levert geen numerieke waarde op. Er volgt elke tien seconden één statusaanvraag voor alle entiteiten. Statusframes worden op lengte, adres, type en CRC gecontroleerd.
+One status request every ten seconds updates all entities. The integration checks the frame length, address, type and CRC. Readings include flow and return temperatures, pressure, pump and fan operation, burner activity, heat demand, cylinder temperature, setpoints and diagnostic codes. Missing temperature sensors return no numeric value.
 
-De ESP-Link-brug kan verkeer van verschillende clients mengen. Gebruik tijdens normaal bedrijf bij voorkeur één toepassing die de ketel actief peilt. Laat TCP-poort 23 uitsluitend bereikbaar op het lokale netwerk voor vertrouwde clients.
+ESP-Link can mix traffic from multiple clients. Use a single application to poll the boiler and restrict TCP port 23 to trusted clients on your local network.
 
-## Keteldashboard
+## Boiler dashboard
 
-Open in Home Assistant 2026.5 of nieuwer **Instellingen → Dashboards → Dashboard toevoegen** en kies bij de communitydashboards **Ketel · Remeha ESP-Link**. De naam in de kiezer kan bij een Engelstalige of Duitstalige interface **Boiler** of **Heizkessel** zijn. Herlaad de browser na installatie of een update om de keuze te zien.
+In Home Assistant 2026.5 or later, select **Settings → Dashboards → Add dashboard**. Under community dashboards, choose **Boiler · Remeha ESP-Link**. The name may start with **Ketel** or **Heizkessel** depending on your language. Refresh the browser after installation or an update.
 
-Het kijkglas, de grafiek, de diagnose en de parameters gebruiken de Remeha-entiteiten van je eigen installatie. Temperatuurverschillen worden weergegeven in °C. Een verschil van 1 °C komt overeen met 1 K.
+The sight glass, chart, diagnostics and parameter controls use your own boiler entities. Temperature differences appear in °C. A difference of 1 °C equals 1 K.
 
-![Keteldashboard met kijkglas, aanvoer, retour en branderstatus](docs/screenshots/ketel-dashboard.jpg)
+![Boiler dashboard showing flow, return and burner status](docs/screenshots/ketel-dashboard.jpg)
 
-![Parametertabblad met instellingen voor Gebruiker en Installateur](docs/screenshots/ketel-parameters.jpg)
+![User and installer parameters](docs/screenshots/ketel-parameters.jpg)
 
-Je kunt het dashboard ook vanuit een leeg dashboard via de ruwe configuratie-editor toevoegen. Plaats op Home Assistant vóór 2026.5 deze configuratie in de editor:
+You can also create an empty dashboard and paste the following into the raw configuration editor. Use this method for versions before 2026.5.
 
 ```yaml
 strategy:
   type: custom:remeha-esplink-ketel
 ```
 
-Bij meerdere ketels gebruikt het dashboard standaard de eerste beschikbare Remeha ESP-Link-configuratie. Voeg onder `strategy` een `entry_id` toe om een specifieke ketel te kiezen. Je vindt die via **Instellingen → Apparaten & diensten → Remeha ESP-Link → ⋮ → Kopieer configuratie-ID** bij de betreffende configuratie.
+With multiple boilers, the dashboard defaults to the first available Remeha ESP-Link entry. To select a specific boiler, add `entry_id` under `strategy`. Copy the ID from **Settings → Devices & services → Remeha ESP-Link → ⋮ → Copy entry ID** for the relevant entry.
 
-## Parameterniveau
+## Parameter access
 
-Kies onder **Instellingen → Apparaten & diensten → Remeha ESP-Link → Configureer** het hoogste parameterniveau. De lagere niveaus zijn dan ook zichtbaar. Een bestaande installatie begint op **Gebruiker**. Schakel **Wijzigingen toestaan** in wanneer Home Assistant als enige toepassing met de ESP-Link communiceert.
+Under **Settings → Devices & services → Remeha ESP-Link → Configure**, choose the highest level you need. Lower levels remain visible. Existing installations start at **User**. Enable **Allow changes** only when Home Assistant is the sole application communicating with ESP-Link.
 
-| Niveau | Wijzigbaar in Home Assistant |
+| Level | Editable parameters |
 | --- | --- |
-| Gebruiker | P1–P8. P2 accepteert 60–65 °C. Een bestaande lagere waarde is zichtbaar. |
-| Installateur | P23, P25–P29, P32–P33 en P40. De minimale cv-pompsnelheid kan hoogstens gelijk zijn aan de maximale. |
-| Specialist | P73–P76 en P94, na validatie van de tweede parameterpagina. De minimale wachttijd kan hoogstens gelijk zijn aan de maximale. |
+| User | P1–P8. P2 accepts 60–65 °C. Existing lower values remain visible. |
+| Installer | P23, P25–P29, P32–P33 and P40. Minimum heating pump speed cannot exceed maximum speed. |
+| Specialist | P73–P76 and P94 after validation of the second parameter page. Minimum waiting time cannot exceed maximum waiting time. |
 
-Beveiligingen, verbrandingsinstellingen en revisiespecifieke parameters hebben geen schrijfbediening. De niveaus regelen de toegang van deze integratie en gelden ook voor HA-serviceaanroepen. De benamingen en gebruikersbereiken volgen de [installatie- en servicehandleiding van de Calenta 40L](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf).
+Safety controls, combustion settings and revision-specific parameters are read-only. Access limits also apply to Home Assistant service calls. Names and user ranges follow the [Calenta 40L installation and service manual (Dutch)](https://documentation.remeha.nl/wp-content/uploads/sites/68/2025/12/Installatie-en-servicehandleiding-Calenta-40L-NL-V10.pdf).
 
-Home Assistant zet de eigen statuspeilingen tijdelijk stil tijdens een schrijftransactie, controleert de volledige parameterpagina vóór en na de wijziging en probeert bij een fout de oorspronkelijke pagina te herstellen. Als herstel of het verlaten van servicemodus niet kan worden bevestigd, blokkeert de integratie verdere wijzigingen, ook na een herstart. Controleer dan de ketel ter plaatse voordat je schrijfacties weer vrijgeeft.
+During a write, Home Assistant pauses its polling and checks the entire parameter page before and after the change. On failure it tries to restore the original page. If it cannot confirm restoration or exit from service mode, it blocks further writes across restarts. Inspect the boiler on site before enabling writes again.
 
-Het meegeleverde dashboard is optioneel. Een eigen dashboard kun je blijven gebruiken.
+You can continue using your own dashboard.
