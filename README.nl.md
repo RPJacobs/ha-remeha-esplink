@@ -1,6 +1,11 @@
-# Remeha ESP-Link voor Home Assistant
+# Remeha ESP-Link voor Home Assistant (gearchiveerd)
 
 [English](README.md) · [Deutsch](README.de.md)
+
+> [!IMPORTANT]
+> **Dit project wordt niet meer onderhouden.** Stap over op [Remeha Gateway](https://github.com/RPJacobs/ha-remeha-gateway), de opvolger voor ESP32 met Tasmota en MQTT. [Installatiehandleiding](https://github.com/RPJacobs/ha-remeha-gateway/blob/main/README.nl.md) · [Nieuwste versie](https://github.com/RPJacobs/ha-remeha-gateway/releases/latest)
+>
+> Overstappen gaat handmatig. Maak een back-up van Home Assistant, stop de ESP-Link-client en controleer na de overstap je dashboards en automatiseringen. Hieronder staat de oorspronkelijke documentatie voor bestaande installaties.
 
 Een lokale HACS-integratie voor de Remeha Calenta 40L. Home Assistant leest de ketel rechtstreeks uit via de seriële TCP-brug van ESP-Link. De integratie bevat een optioneel dashboard en ondersteunt Nederlands, Engels en Duits.
 
