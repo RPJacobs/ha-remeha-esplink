@@ -17,6 +17,12 @@ De integratie verzamelt onder meer aanvoer, retour, druk, pomp, ventilator, bran
 
 De ESP-Link-brug kan verkeer van verschillende clients mengen. Gebruik tijdens normaal bedrijf bij voorkeur één toepassing die de ketel actief peilt. Laat TCP-poort 23 uitsluitend bereikbaar op het lokale netwerk voor vertrouwde clients.
 
+## ESP-Link-verbinding wijzigen
+
+**Instellingen → Apparaten & diensten → Remeha ESP-Link → ⋮ → Opnieuw configureren**
+
+Vul het nieuwe adres en de TCP-poort van dezelfde ketel in. De wijziging wordt pas opgeslagen na een geldig statusantwoord. Entiteiten, historie en instellingen blijven behouden.
+
 ## Keteldashboard
 
 Open in Home Assistant 2026.5 of nieuwer **Instellingen → Dashboards → Dashboard toevoegen** en kies bij de communitydashboards **Ketel · Remeha ESP-Link**. De naam in de kiezer kan bij een Engelstalige of Duitstalige interface **Boiler** of **Heizkessel** zijn. Herlaad de browser na installatie of een update om de keuze te zien.

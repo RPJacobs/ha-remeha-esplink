@@ -25,6 +25,12 @@ Das Dashboard ermittelt die Entitäten deiner Installation und zeigt Schauglas, 
 
 ![Parameter für Benutzer und Installateure](docs/screenshots/ketel-parameters.jpg)
 
+## ESP-Link-Verbindung ändern
+
+**Einstellungen → Geräte & Dienste → Remeha ESP-Link → ⋮ → Neu konfigurieren**
+
+Gib die neue Adresse und den TCP-Port desselben Kessels ein. Erst nach einer gültigen Statusantwort wird gespeichert. Entitäten, Verlauf und Einstellungen bleiben erhalten.
+
 ## Parameter ändern
 
 Wähle in den Integrationsoptionen **Benutzer**, **Installateur** oder **Spezialist**. Höhere Ebenen schließen die niedrigeren ein. Aktiviere Änderungen, wenn ausschließlich Home Assistant die Verbindung zu ESP-Link nutzt. Das Dashboard übernimmt diese Einstellung. Einige Parameter, darunter Verbrennungs- und Sicherheitseinstellungen, sind nur lesbar. Temperaturdifferenzen werden in °C angezeigt. Eine Differenz von 1 °C entspricht 1 K.

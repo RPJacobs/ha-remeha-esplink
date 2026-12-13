@@ -8,6 +8,14 @@
           "host": "ESP-Link-host",
           "port": "TCP-poort"
         }
+      },
+      "reconfigure": {
+        "title": "ESP-Link-verbinding wijzigen",
+        "description": "Vul het nieuwe adres en de TCP-poort van dezelfde ketel in. De wijziging wordt pas opgeslagen na een geldig statusantwoord.",
+        "data": {
+          "host": "ESP-Link-host",
+          "port": "TCP-poort"
+        }
       }
     },
     "error": {
@@ -15,7 +23,9 @@
       "invalid_host": "Vul een IP-adres of hostnaam zonder URL-schema in."
     },
     "abort": {
-      "already_configured": "Deze ESP-Link-verbinding is al geconfigureerd."
+      "already_configured": "Deze ESP-Link-verbinding is al geconfigureerd.",
+      "reconfigure_successful": "Verbinding bijgewerkt. De bestaande integratie wordt opnieuw geladen.",
+      "unchanged": "Het adres en de poort zijn ongewijzigd."
     }
   },
   "options": {

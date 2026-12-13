@@ -25,8 +25,15 @@ class RemehaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return RemehaOptionsFlow()
 
     async def async_step_user(self, user_input=None):
+        return await self._async_connection(user_input, None)
+
+    async def async_step_reconfigure(self, user_input=None):
+        """Move this boiler to another ESP-Link endpoint without replacing its entry."""
+        return await self._async_connection(user_input, self._get_reconfigure_entry())
+
+    async def _async_connection(self, user_input, entry):
         errors = {}
-        defaults = {CONF_HOST: "", CONF_PORT: 23}
+        defaults = entry.data if entry is not None else {CONF_HOST: "", CONF_PORT: 23}
         if user_input is not None:
             host = user_input[CONF_HOST].strip().lower().rstrip(".")
             port = user_input[CONF_PORT]
@@ -34,17 +41,27 @@ class RemehaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if not host or any(char.isspace() or char in "/@?#" for char in host):
                 errors[CONF_HOST] = "invalid_host"
             else:
-                await self.async_set_unique_id(f"{host}:{port}")
-                self._abort_if_unique_id_configured()
+                unique_id = f"{host}:{port}"
+                existing = await self.async_set_unique_id(unique_id)
+                if existing is not None and existing is not entry:
+                    return self.async_abort(reason="already_configured")
+                if entry is not None and all(
+                    entry.data.get(key) == value for key, value in defaults.items()
+                ):
+                    return self.async_abort(reason="unchanged")
                 try:
                     await read_status(host, port)
                 except POLL_ERRORS:
                     errors["base"] = "cannot_connect"
                 else:
+                    if entry is not None:
+                        return self.async_update_reload_and_abort(
+                            entry, unique_id=unique_id, data_updates=defaults
+                        )
                     return self.async_create_entry(title="Remeha Calenta", data=defaults)
 
         return self.async_show_form(
-            step_id="user",
+            step_id="reconfigure" if entry is not None else "user",
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_HOST, default=defaults[CONF_HOST]): str,

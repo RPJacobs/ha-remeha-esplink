@@ -8,6 +8,14 @@
           "host": "ESP-Link host",
           "port": "TCP port"
         }
+      },
+      "reconfigure": {
+        "title": "Change ESP-Link connection",
+        "description": "Enter the new address and TCP port of the same boiler. A valid status response is required before saving.",
+        "data": {
+          "host": "ESP-Link host",
+          "port": "TCP port"
+        }
       }
     },
     "error": {
@@ -15,7 +23,9 @@
       "invalid_host": "Enter an IP address or hostname without a URL scheme."
     },
     "abort": {
-      "already_configured": "This ESP-Link connection is already configured."
+      "already_configured": "This ESP-Link connection is already configured.",
+      "reconfigure_successful": "Connection updated. The existing integration will reload.",
+      "unchanged": "The address and port are unchanged."
     }
   },
   "options": {

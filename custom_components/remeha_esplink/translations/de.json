@@ -8,6 +8,14 @@
           "host": "ESP-Link-Host",
           "port": "TCP-Port"
         }
+      },
+      "reconfigure": {
+        "title": "ESP-Link-Verbindung ändern",
+        "description": "Gib die neue Adresse und den TCP-Port desselben Kessels ein. Erst nach einer gültigen Statusantwort wird gespeichert.",
+        "data": {
+          "host": "ESP-Link-Host",
+          "port": "TCP-Port"
+        }
       }
     },
     "error": {
@@ -15,7 +23,9 @@
       "invalid_host": "Gib eine IP-Adresse oder einen Hostnamen ohne URL-Schema ein."
     },
     "abort": {
-      "already_configured": "Diese ESP-Link-Verbindung ist bereits eingerichtet."
+      "already_configured": "Diese ESP-Link-Verbindung ist bereits eingerichtet.",
+      "reconfigure_successful": "Verbindung aktualisiert. Die bestehende Integration wird neu geladen.",
+      "unchanged": "Adresse und Port sind unverändert."
     }
   },
   "options": {

@@ -17,6 +17,12 @@ One status request every ten seconds updates all entities. The integration check
 
 ESP-Link can mix traffic from multiple clients. Use a single application to poll the boiler and restrict TCP port 23 to trusted clients on your local network.
 
+## Change ESP-Link connection
+
+**Settings → Devices & services → Remeha ESP-Link → ⋮ → Reconfigure**
+
+Enter the new address and TCP port of the same boiler. A valid status response is required before saving. Entities, history and options are preserved.
+
 ## Boiler dashboard
 
 In Home Assistant 2026.5 or later, select **Settings → Dashboards → Add dashboard**. Under community dashboards, choose **Boiler · Remeha ESP-Link**. The name may start with **Ketel** or **Heizkessel** depending on your language. Refresh the browser after installation or an update.
